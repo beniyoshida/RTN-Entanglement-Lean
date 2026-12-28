@@ -1,0 +1,1835 @@
+{
+  "start_utc": "2026-12-14T14:44:58.106336+00:00",
+  "end_utc": "2026-12-14T14:51:50.544635+00:00",
+  "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+  "source_modules": 291,
+  "source_sha256": {
+    "ActiveAnchoring.lean": "e6f0fda99ffa78ea6e13d006587d476a661f9872621f8da8588744a03d5deedc",
+    "AlmostSureEntropyTransfer.lean": "0e079a8bf400558d12b126c41121d0881db3d60b97abafb44710280e0e726a44",
+    "AnchoredDualLift.lean": "ef64a1e64b263c09be219def744be9699cce14dd72805e0c9e3474dd5beaae76",
+    "ApproximationTransfer.lean": "e5767123e47fc76e5bf50870075cb1cc37452420710e3d378bac97dd76380ef2",
+    "AxiomAudit.lean": "7d5700e81d8882eca9638c6aaed0300e6a86e37396141d00f58005ac6ccc6591",
+    "BlockQuotient.lean": "1cdf23f4dcf38b88aa79a28c4dde78be100326608a0cf4df1cf8fe63dd34458f",
+    "BlockSurvival.lean": "c2cfac079319bd4604e6ee13763bb727edb332cef9178a04024e3f4cea84a044",
+    "BlockSurvivalEnergy.lean": "6ec4d6f8c1065fc256b5331ac44d85ace7e6ed8e3fbbc8b40f0cfae1c43be32e",
+    "BoundaryPermutations.lean": "672edf17b522f867c645e216748ebd295b597ca975e214e878c900ed4f4aecbb",
+    "CandidateChannelOrthogonality.lean": "e782d799841ef48c214bef66cb59436e8a8168be21dd69d916ad5388d7356b35",
+    "CandidateEffectiveDescription.lean": "b0961d63b58adb13c377ba2f2e1b470afa41df1d6580f27a977592c40973d32c",
+    "CandidateEntropyProbability.lean": "52e38943971455dacfbc97225d3a4fb99afd6d2ea7f1c70ffcb8b4b41c345dc7",
+    "CandidateMixtureBound.lean": "633c8558d1b0bdabbb4964f6bfdecd7ffd2310bb42bc5b898c7cdfc05ad215f1",
+    "CandidateNetworkEntropy.lean": "f3cd4984369024fcdeda540de00a06cc34ea0af2142b949a5a1db95a27b2e0ac",
+    "CandidateNetworkMixture.lean": "a1eadc16f2cea2a3ad7df11730ba94f947a4d2d0ca960075b47f0d2eb8547a08",
+    "CandidateNetworkMoment.lean": "cb357bf53166cc28cc8141b02332054dae22eebcb5aa1407d4a490deabc2ae05",
+    "CandidateOrthogonality.lean": "8525a93680c85838143eab79a58942d82fc418c9205ed330fdebe8fe3e310705",
+    "CandidateRenyiBounds.lean": "e329ef70e5e08c58d08ffcbafd71a8286ab5a7c9409531d78176d837daf62015",
+    "CanonicalNetworkVonNeumann.lean": "b2725a4ea0c1b1d3b180ffbb01e6d81ded3a91fa3c13327957f87cff385d9bdd",
+    "CanonicalPhysicalObservable.lean": "a5e92c56547afb8dda7ce1d612c6b114c947cd688d82c41396b1f7a60e0dfede",
+    "CanonicalSqrtComparison.lean": "46fbe92ead00cdd0debedad8122dbc19553bdf2905e75340a4b3c777492819ef",
+    "CanonicalTwoCopy.lean": "5c57e1e3ea2d46010c28a3959dcffa3cb1c1164e8023cd95911c4858ff59568c",
+    "CenteredNetworkAmputation.lean": "540a8f78ba1e9aa4681b8d4ff82a2e49c55b794f239801567ff4a8330d70465e",
+    "CenteredNetworkBlockReplica.lean": "053b4bd94c79e92f2decdef0c385caba306a1d6453eea00efda1b0f407e9ca1e",
+    "CenteredNetworkBlocks.lean": "23c083f07bcc9b3811adc9b02afb89ddb4ad302d58166bcecae5518dd7831e63",
+    "CenteredNetworkComparison.lean": "a7c85442bda5402971009488ed0aea7574744ad0999cde7392d3498a7d59b293",
+    "CenteredNetworkComparisonNormalization.lean": "7ade1e29f05e0486e92f4b9372ceb1be16fba063908f1602f9548a87dd07ddbe",
+    "CenteredNetworkDualMoment.lean": "ce3a03c6bb1adac70c0143f8cda7e0086489f77194e419e36c039bb851aa9d5d",
+    "CenteredNetworkDualReplica.lean": "559dd0b9cf91d212136cbb18ba0477351a89ea1c8bad7c98b55a4dcd775c5355",
+    "CenteredNetworkEndpointComparison.lean": "17f8197019c729bf2b89a74a7127302dea8b12687c2213cf8a6ebbf1ddba926c",
+    "CenteredNetworkFrobenius.lean": "7c069d992bf9ab99c8c620d5a528a3f7561d977a2842e2277e239037e471297c",
+    "CenteredNetworkGraphRank.lean": "c6e100ec326f6e3732c5fcdcc4df0defdf58ee6f2731d6ab99ca0fbc01d52958",
+    "CenteredNetworkNonzero.lean": "ca3a45ed0bae3b08e032f95b32c6e7c7fc7abb3bf2490cbe663a9da2a7ecff99",
+    "CenteredNetworkNormalization.lean": "c1d7e36292e2d411b427c9a4db758c5df94fee4303a75dcc979ed11a50548064",
+    "CenteredNetworkPhysicalComparison.lean": "8c628dc28a445c5d70d8925a9216b7232d4287464d0ccd19e38a90f47829a36e",
+    "CenteredNetworkPhysicalRank.lean": "b38971660882f822a3316a92aa6f0a73d7c489179447f96e25f75ae0e2d29515",
+    "CenteredNetworkPurity.lean": "1e8370c245b2e0b3da1e87f65579dd35b9023434e43cac6030e507cb299c01e4",
+    "CenteredNetworkReplica.lean": "24d8542127f6e041999d4373edeb4b2bee02b22af66ade4565abbca0571b4959",
+    "CenteredNetworkSingleBlock.lean": "4f097e04586b02f126d939ff5754260075dc1e793b84011bb31d6282214eb825",
+    "CenteredNetworkSingleton.lean": "0a65aaa7d0bf09f4032599bbe88b2e710124596219cee3e0491a044b449c7839",
+    "CenteredNetworkSingletonAlgebra.lean": "a0e3bd5a2c4523bdf21443a9be22f7fe1426f6d8f8099cbfe80bb0c901410e59",
+    "CenteredNetworkSingletonMoment.lean": "d0929234eac0ea5ca398410bbcbd027752a79a07ac44272a4a662b44c2127b90",
+    "CenteredNetworkTwoReplica.lean": "03d361f94793d9b1c58be8a82395f05ee286c08d5c8a659eb5f54d1c08a6986f",
+    "CenteredNetworkWick.lean": "e19c2238148ce016621b07541c58358876009d90273165469ce36a70f0c20dd1",
+    "CenteredWick.lean": "ad40981b02c2b9e894a40bf092f821332fe86082215c963ea0320dddf5125ce8",
+    "Coarea.lean": "3f019f94bace40ce6ab294925a4cc97bd562916efb5085dbb298f215ce49dde1",
+    "ComplexGaussianMoments.lean": "0366f24debbca7b003636a8e688c0d004f21572bdc634cdcb7de21c54d251a68",
+    "ComplexGaussianWick.lean": "932033468aa5a94ef266f3e1df26ab5937afbd09f54aad885fa996a59475aaef",
+    "ComplexReplicaBranch.lean": "b1f48d702ab474a28bc4ed7d2dc381289e0fd434eb242b43e905f9041cfc0a2d",
+    "CorrectedCutoff.lean": "e1f10af0c49ba89f47c60a5e2c5e93a0cb38aacbf4a5ad08f2a67147c19f51ea",
+    "CutGapCoarea.lean": "22cfffabbf482a6c4df01d880d508e244be35d410dc3a53ec3296c16d6d47dec",
+    "CutGramAmplitude.lean": "a6b6001f97e457f896c37e97b70adcec1eac641bbe141e38a183380cf5239f23",
+    "CutGramAmplitudeCoordinates.lean": "7f91274a08ecee10a31c327c2b821ada7b029cff1ac20c67c25d28c113392bf6",
+    "CutGramBond.lean": "c64d3b230dd1b5d697c9a1b308b47156364457c9849367686973a1939e2fbf83",
+    "CutGramBoundaryCoordinates.lean": "46debd86ea0f1bd2e61386b6c0c90edb10f25fcbb8599b6209f07ee50a8f1830",
+    "CutGramCardinality.lean": "3ab09380e7c89c5cff47256c31756155bfcc07f18a3ae1b93f368b9738d9dd6f",
+    "CutGramComplement.lean": "1f11c61fca7df767bfa8062d1fcc299bfd961edc5902db02b40f6a3d3492dbac",
+    "CutGramCoordinates.lean": "b3355e558676e9033587caad06270580e7ffd3e48485679826e12c22a7e53bcc",
+    "CutGramCutGraph.lean": "a76bd1eb75327b57be69f69ac5b28b44140d89455f714649a5bed5cc01224ee0",
+    "CutGramEffectiveAlgebra.lean": "5e7d2cc7bdf04d8823d82050d66c9bc901b98aba6d5b8ed87ef13d1c65a38660",
+    "CutGramEffectiveNetwork.lean": "ebb73a57e717112f4ebd07de1553f86934f7053086355260da116f12946e0dd3",
+    "CutGramEffectiveTail.lean": "fe594a493587a8c0c64677e9baea72621a9b9e0d5c61c80a09f1cfe545cc6e1d",
+    "CutGramExpansion.lean": "a7d075a6a371e9de9ee898fadb9c408bd15a484c713f3116532e3f152875303f",
+    "CutGramFactorization.lean": "290309e0ce694ecc70058732a7d82cf2f112e73d701b7aa7d926160578cdd404",
+    "CutGramFlatness.lean": "be0faf31dfb4ba1d59950aedff2cdaf4f5bc3e5bb6cfe9ef373f8688f20c9b82",
+    "CutGramFlatnessLimit.lean": "ba47b46faf9f59fc91f6e817e73335616c47ad7f998b798a147114c395a10a34",
+    "CutGramFlatnessTail.lean": "b90e5a95f005428cbb69ad58bfbc8954a8038261f6a2723ff0cf88eec513772d",
+    "CutGramGap.lean": "84b3d3ed3de5d311b0436f4d87d163a9ba4b78568f2fc00619b902fe6140ab44",
+    "CutGramGaussianCoordinates.lean": "013993427a6980f78ccc099713f302d46ad6b4d09c8dc828ae334a4463b69a08",
+    "CutGramGroupedEffective.lean": "3e20af41e14137bf47f3a003f92ba3b73e4207918aa4cd76a2913b3a220fbe59",
+    "CutGramHermitian.lean": "7f1a2483cd612f66c906b0bb5f543f72e0af19a87919c05c1c97e4febc245cf2",
+    "CutGramIdentity.lean": "4bb0de4b44adbe75bea5605c19520d71634ca30167630a45cc10e869555c71f9",
+    "CutGramLaw.lean": "6e9f1dc28799c9b18d50e4f330fc7b41b2b03c17ea89d83da0d67ca498a3d011",
+    "CutGramMatrix.lean": "0c0385b908d2a899e46b0474e019a2aebc1ce2237e5480f2d6bc632ee4cc7880",
+    "CutGramMoment.lean": "a7e8398d39848bff1c3943ed21a0e45a9a99717572e055afe853ad971e32832b",
+    "CutGramNormInstances.lean": "9f3c685605aa6647db3217e5281411249d625e36877946fb5a67e6ef0bc76b0c",
+    "CutGramNormalization.lean": "bd23458b156ef5801ce66e8b681eff5536134e1dafc8dbabbaa31a9c79c64ccb",
+    "CutGramOperatorTail.lean": "7aef27811a68609403391aaa9024d3385ec462fb270e487d163df9195178a58d",
+    "CutGramPairAmplitude.lean": "ec0147f32f63db050845a7b503859e9da448f0b4b8f86f1d60dc6c5d936d1da3",
+    "CutGramPhysicalEffective.lean": "6c3c09ac3bbfc9c6ab3fd7536faced0434f42c26fedc93df5bd74247d9f0baa8",
+    "CutGramRawFlatness.lean": "a074f0ae7f2fdfb1528fefc45486754933be32b2b533acd1bfe8a6bd0200c72f",
+    "CutGramReindex.lean": "7fceccaef52f646defd967d1f69b8e8fab25fb4942ed66f99fad5af41e932d2d",
+    "CutGramReplica.lean": "051642d2d62663400cd74d2fa5b9f69d0f39351f5292bd0a361c7b43a05860a5",
+    "CutGramRightTail.lean": "11d6d79348a1aeb1b1926c4b4cf11769792235672329c36c2cca7695c317de57",
+    "CutGramSumTail.lean": "61a290e34148afab5f6f241fa8dfe7a6911840b9752792b3eb2e8384e43de7b4",
+    "CutGramTail.lean": "5061fa5a27d53b69599b0b45055e96d9a480e7e232f0cb3a9329f19dd0c4e949",
+    "DensityEntropy.lean": "cf58e10aabdf5d622ac50c97c18cc4d9c5f0a8130c6fc758205a2aadda2c7d3f",
+    "DualDiagramAsymptotics.lean": "9dd6c0639e5c19d396faa2c92e7fcf6b63ddd1ffefcc376b9f4f572e5c1a0278",
+    "EffectiveCutFlatness.lean": "bc7fd25406cdca48b98b8c766324b60aaa80f943313a14eb7d2a132ddc36905f",
+    "EffectiveCutMeasurable.lean": "a662f4351c9f88b49ecd3f153cd5a629aa5242f539f2e30a113b4ac73783f380",
+    "EntropyContinuity.lean": "0bdc23efb66df577e1b640bb673a68f780ae6dd4a80291d2e6f0b1c5938de96d",
+    "FiniteComponentTailLimit.lean": "6d51c5cf4b519b7bf5893d255036a017d0d9ebeb58d0c1004a34fbb0c8769600",
+    "FiniteCutGap.lean": "7b2da880e7a566f8025bc637faccde29a9b57fb9fd83be3dfd77b442a3ebabf0",
+    "FinitePowerAsymptotics.lean": "b697338650b8ef666ed2babcb67ca700339a35c4928d8139e9df9cfc67ca1bf1",
+    "FiniteRealReplica.lean": "9f9a9207324a95c1200348073be8026f2ddeabfb947ce2e93428b805143c90c9",
+    "FlowDecomposition.lean": "58e70e2120072245c019e7423312f869dd07a8b8fb33cc93c092a01d889fb1a1",
+    "FlowExistence.lean": "b4d0f8ef20b1c201a0de0e0bb5ba4a14811b7bee00d45aec4f035dd511343907",
+    "FrobeniusComparisonProbability.lean": "71f0348d4f4ec276618d393be9d5057cb117f5735a35d652689e285af6eea310",
+    "GaussianAffineSmallBall.lean": "9c60c58be3ac5606ab2dd7659764b245ff57825b6ce25bf81f82c5cdda95af70",
+    "GaussianBlockConditional.lean": "effbe4c9f0bc0a24dc430229e64f2e0960b392fab6c85723b4ae7c98b662a367",
+    "GaussianBlockFamilyConditional.lean": "03d6bf2925c68d4ad36f0a8541786dd36e4098009edab15f62de2b82b4682492",
+    "GaussianConditionalPolynomial.lean": "9a0ab51b609f4d4d696b5113b4a56888b8d1bb89660fbd5005d3e350d325e43e",
+    "GaussianDifferenceBlocks.lean": "b35486978d88ca70e4d13e15b377eaa1b10805be19d3435a04dce9db60143fbc",
+    "GaussianDifferenceCube.lean": "bcf598c8d4b877399f90bf52d58310103db44d74d7d5c08196409bb2d8411ae2",
+    "GaussianDifferenceCubeFin.lean": "1023c10be4e23aa7123da9426d70717839f63113ae9cfe85cfc0715594405db8",
+    "GaussianDifferenceNorm.lean": "3183d9212346eca47efa19da5372092d065d0e102abe6aa706c296c777175303",
+    "GaussianEffectivePurificationEntropy.lean": "23377f6e7fe2723a93ab778f30a48bf90ff2ccd3a41d2bf4e5e180a266ea0c95",
+    "GaussianHaar.lean": "74899e9ebf57d57016a770bafb52604d4c03cb90bc0453812b9f2ca4ae2a2005",
+    "GaussianHaarComplex.lean": "bfed9ce49484fb04e4eb3e6c04bd359f14b8401a856210f96c7eb46cc85637f0",
+    "GaussianHaarDensity.lean": "f59c9658280ad01ec4e1c4b5ab85c6104952d995322e661ea7b1797c081a664b",
+    "GaussianHaarRadial.lean": "9a2bc1f7eea1070ee51c1582c1659665fd83f4b6917c641a2e3458d37168165a",
+    "GaussianHaarTensor.lean": "a9b87546c97ba818f217e114a0aa46ad97c40d6e889ae10992cd83c28d214f52",
+    "GaussianHermite.lean": "b2a3a3c58f4033b06fe9dcf30d96fe7650d075c8c3151cd11d4fa61f3b81d4a7",
+    "GaussianHermiteTensor.lean": "55ba61fce06ffa160b73b6e03f5faca71f5397834f9c83db13ac83c75635028d",
+    "GaussianHoeffding.lean": "a96d4256b46aa83242fd385407685097ac0cd90d6208e030cde7de945646bc07",
+    "GaussianMoments.lean": "0bfd75cf47f092cca95efc2d658673705177361408aca386edcc335e5e64fa73",
+    "GaussianMultilinearFin.lean": "0f3805b692d19eebbdb476d47d56216081db8e2b672cebd5d5625eb5f86b95c3",
+    "GaussianMultilinearSmallBall.lean": "342972a2dfa3d4ad07244cc5d5733173d4325fbf6637b4f5bd4012fd9b66bc12",
+    "GaussianOrthogonal.lean": "339775d7b61464c0ac17a9997357871310dbafeeb57ccba689ea6b2cd30ad27b",
+    "GaussianPSD.lean": "20996425f3242d776e832274671b1262f4930924eb47f5759c1feea630ab02af",
+    "GaussianPolynomialConditional.lean": "0de6103275de746f204ac7d0a9fac65a17f377e4dfbe4f9f264a22895f77add9",
+    "GaussianPolynomialCube.lean": "aba3325dcbae3344c9d09a9ae7cb9e1b64b6df4694e275d9451a45e8cbd06318",
+    "GaussianPolynomialInduction.lean": "4e1261178ed5b6ee5e5a342445dfd90ffdd8de86a30d0256ad8b7611192db93c",
+    "GaussianPolynomialMeanSmallBall.lean": "47e6045186499e7b02b0c5c9d52d7923cd1d7683227cc01de488e8163efc8e6f",
+    "GaussianPolynomialNull.lean": "495222af721b05aba1f34a6b31cf1f2686fc5160b0452655b308352af5472a99",
+    "GaussianPolynomialSmallBall.lean": "7479b66b69558db121287d5ed1ec574f7ba3da326ca522d90f5253cf783bf3bc",
+    "GaussianPolynomialSublevel.lean": "c085d7930786a24a382025ac0753ae4b0e43f39945c2841cde2de1922a9eb175",
+    "GaussianPolynomialTopSmallBall.lean": "bf43e5ae9d045d3baf3a8cc87ec25ff711fe0833aa02560afacb22ac18197232",
+    "GaussianPolynomialVariance.lean": "b1ff645e6118849945553be008722e6b74a9355dca7f693b40eba01511b3c0fe",
+    "GaussianPurificationEntropy.lean": "6a93a63f1404630cff9aae771c9715af6b012dbc339ad3b47ba5a1e68969be53",
+    "GaussianQuadraticSmallBall.lean": "17d11d0a9217e3f9e44c19a207ef5d8a8a395c6264cde598686d118ec3aaf896",
+    "GaussianRotation.lean": "2d3e860043ea5ac8913beef76379482f6aca357bd095f9cfe1e1774586368a0e",
+    "GaussianSmallBall.lean": "5dbe8029003265ffd88e812d80c055f859f8ffdae6330e8011a4f9b1b53a8653",
+    "GaussianStein.lean": "c563102573f32c2a82b42e7709bd650f104e8fe2ef335dc08a223ba4307626df",
+    "GramPairFlatness.lean": "4f20caf090bdde61e2aba587f7bc8fe6969dd90183332550bc0b14760e4b46b5",
+    "GramSupportFlatness.lean": "f5625a1d666163c35c7e358d0804e36a5c4086201ddc5dec47cf7edc833fe142",
+    "GramTraceDistance.lean": "7d888d5d88f7b4ae77a7323dc78e5e0e8e76ccdd3016d99d7f05080143cbb5af",
+    "GraphBoundarySewing.lean": "af973ab11285ec97496e87ce4b3c783ac98f67aa94707532614574507f9f5011",
+    "HaarEntropyLimitTransfer.lean": "f3dd0149db1a4ce392b09d1b5fd14cf77f31f06017e22b89efcf6495da173215",
+    "HaarReflectedEntropy.lean": "7c3bd332fc8c931bf068aff33d65324080a699f9a909d9d8fafe485b53372e8a",
+    "HaarVonNeumann.lean": "7929f5a0d91b4e4b431332e30f7164369752eee6d42dba333815f6d4fdf0d2d8",
+    "HermitianMomentTail.lean": "d357ba0c196a1d7d736c97e5d457c5fbcc8f58963c20e1dc052f7e8e37772248",
+    "Lemma32Counterexample.lean": "cb70467522f1c3e9c1a3ae7b97b846eecc631eb9ec01180d896a7fa9f76ac65a",
+    "M2UpperBound.lean": "147e83ed193eda4af9abbe01b599e5fdeb1638c10c61f5976630ae60124b7506",
+    "MatrixBlockConditional.lean": "894229202456fe4850f2c7d3c666a356ad91f291abcf34d7e1556569618a400c",
+    "MatrixCFCMeasurable.lean": "bcd08b1689e35f54fee1a05cc9a9c0e33f66f5d61a6ceac69acb024d7033fd3f",
+    "MatrixEntropyAssembly.lean": "5862984a7bc425a0ad9cbf37450afb5f81a0c07b15d977802d105e3cda3ff072",
+    "MatrixPurificationApprox.lean": "9e69c4fdcc1ecc65d8b9cb98522fc8a7d50900e2c8adf45851c434b2bd7b654c",
+    "MatrixSpectralBounds.lean": "b391da9c6e3862eac19abf71564ab2c4874059b1d179348689d6a3b45273a5e2",
+    "MatrixTwistConjugation.lean": "b8c1d54dce9d6ce8eba4e40cf620a6fc7c1f4444b5f79aeafea3fab54aaeab24",
+    "MatrixWordExpansion.lean": "2ac5c916b66ef21d3479621b42c26e0c24f89df287acd8a98324dbc946973076",
+    "MixedBlockConditional.lean": "a66658054bf2d8a00a931307bddd2ddd33c9b35c3aff726a255f9c6bfb6c6c1a",
+    "MomentTail.lean": "47ed0ec33ca66e3790827e65e99da7b410e62a97540261f67d06b529ac4ed93e",
+    "NetworkBoundaryReindex.lean": "07962d831110062f371ad510d4f0c08aa4a71b60ca0f3348b4e97f6fa29e1f9d",
+    "NetworkComponentGeometry.lean": "e5c44071a685c4e884dd5681e3beda7937ba7e1337c463dd27aa2bbe2333b0d8",
+    "NetworkComponentPolynomial.lean": "e130ca4816967714f8d4400989e48ff96b0c5b8cda4cac10692ee305a4af1917",
+    "NetworkEffectiveEntropy.lean": "be712a79cfce4427455aa68ac34f903bc7e905b63439bf300de9d54d76862661",
+    "NetworkEntropyLimit.lean": "65f8853305b3a6daa1b32fa88d19b84089eff50fc9247fdc9562e0f7dd18d9de",
+    "NetworkFiniteOptimization.lean": "8dd965875c11c1ac507d1079ee33f8e29f584e8c09df20a1d0400dcbfaab38dc",
+    "NetworkHaarEntropy.lean": "7450f84364853e5d2a1351305476b367e5e1d807c3c0ce32511cf86d76caf853",
+    "NetworkPartialTraceKernel.lean": "b36fa07be1ba4984aecab6e5d43b9ebabdf713571b680a8e9629da04420fc679",
+    "NetworkPolynomial.lean": "103368521158e90ec7ca5e829b40e0f620849003aeb290f4d477b6edc27364b7",
+    "NetworkPolynomialExponent.lean": "0af69d5b34a1d1a4417558c8e1aa910a7a7874788a737ba53e1e508114781ae7",
+    "NetworkPolynomialIntegrable.lean": "011a2e682d362dd895a12e9bad3d02a09a649a04556d00ca9e230c6b10e925c4",
+    "NetworkPolynomialNonzero.lean": "ccb94c33bf4949ef7afc4bc504c90261726ae83bf90010029ae762b76ac702f1",
+    "NetworkPolynomialParts.lean": "5d57c6cdeb68f7bf7ef1ea4c2448e6e6638663e652a77c727687dcaeb4fb7ffb",
+    "NetworkPolynomialPurification.lean": "276294a3dc2b2aa7ef5bba798a18ee111aaf792d5f227396b9d889d86762426b",
+    "NetworkPolynomialRectangular.lean": "16b6b0559dff048a60c659520cf1f60ec9bf3997efe5a87dc99c62769ec9b2e7",
+    "NetworkPolynomialRectangularSmallBall.lean": "03c99034c31f4f66a17716c762e493287cf089a6aac6b1161e7d4dd8cc12d397",
+    "NetworkPolynomialSmallBall.lean": "826e6df03ae7282825ce60b1108e4e2b6006d67dcafb6ea20bd26c22a8b8f7e5",
+    "NetworkPolynomialWitness.lean": "27c3ba24ec9f5ea6eae3c621983ee682f6f539c7961de4d3c6bc7c36195ac63e",
+    "NetworkRankFactorization.lean": "b90de5441b630b1e57c56153981c3def114543474fa21a2282bf001b79bf60e6",
+    "NetworkReplicaDimensions.lean": "092d6b49d581634d9c5504bd7b316903f65d6d1bb890054bb75b0a4f55dd02cf",
+    "NetworkReplicaDualEnsemble.lean": "c91d750d677b5cd113ab33f5bd9e1581090ee4c90df4b5f952e8beed5b6315a6",
+    "NetworkReplicaDualLimit.lean": "483e48a9a6bef36ba2624704cb45e59e9e672df757ee721c4520a3a75b96866f",
+    "NetworkReplicaDualMatrix.lean": "c8559038e283ffdbadcc661fb12f3554100da1f7d744601b7a0db0a159178b71",
+    "NetworkReplicaDualSewing.lean": "abaaa1ac87f38cf77e77ab123b5ec50d66338fa473fa4947af781b12765d5d4f",
+    "NetworkReplicaEntropyAssembly.lean": "12cc3d50da9aed85824638c1a9f9a75dc42fa03c183276af37953845b4448edb",
+    "NetworkReplicaGaussianNonzero.lean": "4df0cb43b5b7db312d25f2d7953844848ccc5e5d19c7d8bcb16c5e11586e1fae",
+    "NetworkReplicaGraph.lean": "1d9eaebe71815361d5e7048444bb436a85133d83b9bca5039cc2d1fce1a8f124",
+    "NetworkReplicaHermitian.lean": "2034225472534d4a5941467518d57cb8471599a08fcb338a2bd503ea39116545",
+    "NetworkReplicaMatrix.lean": "a7069a6b7883d71b79c940ffcca2767bd812c5c4c17a08935992f954a6614b29",
+    "NetworkReplicaMomentInputs.lean": "d44cd29d82196841d05b6fe0d8926233b7cf05810b8932a16661b9f1780bdaeb",
+    "NetworkReplicaNonzero.lean": "57d15037d895e700793d7ec8600ccc4b70eef09d6c16d9588cf61ae0ee6e1849",
+    "NetworkReplicaPairing.lean": "93432be8010028915946f58b112b5be464651f3b0846a82dc8b80fd502b6a8be",
+    "NetworkReplicaPhysicalCorrelation.lean": "c664a1e04b3adde3c34d781dad11f8948a436a1d63482b8745bfee3417d1bead",
+    "NetworkReplicaRawPolynomial.lean": "07c5ca2b8595b05c561260aee2a5b9127c38f0050a4ff60ade34e6f522cee252",
+    "NetworkReplicaSewing.lean": "6680da965e9ed44801a1cdafa3b4ff1833ea0318f6ed10e6dfc7a3bdc901e65f",
+    "NetworkReplicaTaylorCorrelation.lean": "97d8ce95f998375ade66eada4f67adf0fb13b6ac3205b65a7254334cfcfd6f53",
+    "NetworkTerminalGeometry.lean": "90c437c888112d53cd757ad66496c5025e8fb8b6b1b0a04ea021100b12085b06",
+    "NetworkTriwayEnvelope.lean": "606c4bd3aed8c49b261e3e1acfac820850a6886f9128c853a82d8af2dcb447ba",
+    "NetworkVonNeumannEffective.lean": "00460ba0c81c2a0f74270f57c95477aff40e3a5c0a68c513d0ed7311321de218",
+    "NetworkVonNeumannHaar.lean": "3eabefaaa1158438e799dd65f71e4aef855cb7b76bfa54678b71f95cc03f9ec3",
+    "NormalizedReplica.lean": "be06e68671cf665432af60ba4753c262869827feba93baadb9b2b886e2a34ab2",
+    "OrdinaryNetworkEntropy.lean": "cb4ae7f477da44fd870cfb7a39d0aee3460cba8183d5e37d1b3ecebfdc0b1eab",
+    "OrdinaryNetworkVonNeumann.lean": "773c44116d58018231290639d51722791d3970b9f929186c858669e6e6a0cb8d",
+    "PartitionContraction.lean": "9594839ed3edb4fe9aa83e64270e330e33763e3353e8241cbd2e0e1754f5b68f",
+    "PathFlowBound.lean": "c1690984eda7a076daa5fb19fd74f60f65f15d3688fb4be1776236c538d4a314",
+    "PermutationCoarea.lean": "c4014e29b18cd318a23fa357a5e6b874bc82dac78aeb92f81ce4091025502c9a",
+    "PermutationLength.lean": "bc131db667413fb7dd6f4cacf7ec06539e9c36a2e0033d600d8f6fdd052b0c24",
+    "PermutationPartition.lean": "d6a1537059ef7114b444d23cb1f323502b29f7bcb028839367d5f85d051bd984",
+    "PhysicalCenteredMomentScaling.lean": "f5c389f94ab0c3fcb70e9d682bbecba33613267eb45e5f61b4ae9882f25ecd5c",
+    "PhysicalCenteredPowers.lean": "a41ad42a49a2788b6b2682d703fd0f39f19d87a0ee5201bbe05ab6f115ec3424",
+    "PhysicalEffectiveEntropyTransfer.lean": "b117d134747d0d7f4215cc8cde8bec1010af10131f27000d486de7f303e9eefc",
+    "PhysicalMatrixEntropy.lean": "7b518c30779d01dc322a83bee250050e907f1ef45ec776a3d02f00ab1fd0fd52",
+    "PhysicalMixedConditional.lean": "e53e94ed41db93f1e8eb43122a400c406ba89dfda69f407f5b2e7fe0f64647e7",
+    "PhysicalNormalization.lean": "a60b479851ed3ffeef73c04faa3cbe4e3df1dc273882960950d3153e3975d05a",
+    "PhysicalTaylorComponentIdentity.lean": "b7a11550c813b5a11b36539c8df812eda542c2af81498d2d5d582241c69ce3ec",
+    "PhysicalTaylorInterpolation.lean": "82315cf3d995fc1304100eb16cc75f733521e009beda598e01b5c7aca7a73672",
+    "PhysicalTaylorMoment.lean": "c0dc9ed492eef518a6c586b6029cf3ccb7a71c988236956f33fd487193500aaa",
+    "PhysicalTaylorPolynomial.lean": "ffd86a77a72d0df96185fd3376602f398bb2dfb9b0aeb861d9949c3f4dbf7be2",
+    "PhysicalTaylorPrimary.lean": "dfe6a390b37a58b521153977be62a9a16514ebeb91d0c44441237857231b6452",
+    "PolynomialCutPurification.lean": "4a4211dcfa7efb5b0c879a476bc4f12c335980b2d251f3a0dc8873c7f35cdc7f",
+    "PolynomialDifference.lean": "af3e29cf5e3d5b5930bcbabbc0a43cfc4ff27bd2a882606e54918f2991db540d",
+    "PolynomialExponent.lean": "c0f02649d56de55c856899c2a8bf86434135bb93f379f918bcba982fa6cfee78",
+    "PolynomialGaussianDifference.lean": "c57bbf1894e3802f3e6a6d1ebef6a0d9721976fd8097df44a8e2524ca0241a3d",
+    "PolynomialGramPurification.lean": "3fbef0d233db1319c85df8a2e7e2f1177958dae19c1498c6b61b69cac59fb3ef",
+    "PurificationEntropyAssembly.lean": "c1518be4a6cf1318532aff38e35d4217483f2e7d497759ef0a4683bdcff37dbc",
+    "PurificationFamilyApprox.lean": "34dff3a5d6b4542dc4061253ec77374f06e9fa192352b3a5f6a67cbe07a785ca",
+    "PurificationLinearComparison.lean": "4d5c3a6fcb239c6f39f348db03674169ceb0e0ef4672e7c2c46a0f2eaec7d0a9",
+    "PurificationNormalization.lean": "20bca278d29dc47b50e6ffa7e34eebd342d75ecb09164427517e175cde8997e5",
+    "PurificationTaylor.lean": "d826604ae97007b3bc7d6104bbaeaef04866c887ff70bf43f7cbfbb1f52882ac",
+    "PurityEntropyAssembly.lean": "99d22d8ceecb775ce1531c7b853a9ca5a7557a065d2ea6aa2f8aeb61e2fb8bb6",
+    "QuotientCut.lean": "3bb103c2f34145477415860adada59c52a8d4f621d208a03984ebfc70118367a",
+    "RandomApproximation.lean": "d8785b250eb3349d23eb65b98e48a117367bb15a3c2830dd84dc6b3d5f36a1f3",
+    "RankMomentBound.lean": "cb3c96e686d398002c23bfb3b0e2e275dc72c2e31a4d92daaabd484224a0d852",
+    "RealIndexDual.lean": "7a15e6696102d49a63eb4a0137d024ec28f1872485176286538ab2269f8c6dfd",
+    "RealIndexEnvelope.lean": "437ecdf205627fc3c1ca938b5f9e2c7c4af22cac03c498acae831a01343b55b1",
+    "RealMomentInterpolation.lean": "d42548490ec7471de27a73c92b35baeafbfe6061f22fe485ac12c85ef829f321",
+    "RealReplicaLimit.lean": "06eb286a63268ee4e40c5d4d943672e481464b69c634feff895b5f716ddc6620",
+    "Realignment.lean": "f85368fd2f38f4f1f96e5bf9287336f3a5a481e207826dd216356bb6a3f1afa6",
+    "ReflectedEntropy.lean": "6916cc5d9d378fe50e28eab759cf812608ff2282086447c3568c4e1e85257917",
+    "ReflectedEntropyNormalization.lean": "f12ebd649fa1836be6fbf2d2156b286a059d247727390401622f3bf4ef711965",
+    "ReflectedState.lean": "936e25d883b295b9f293390d457aa48d33b0ff4a08b2d93cb2f4bd26d054c9ad",
+    "RegionRestriction.lean": "fec2e0ace64ed12aa7123be267b5aca8d92ea70a6fa53893eaeea01a5826aa46",
+    "ReplicaEntropyScales.lean": "6895245f75f8d3d08596c59aeceee698d61c8df89fce09d79146312f2cc333f7",
+    "ReplicaEnvelope.lean": "5e0a58eb13a933ec8ec5dba4b503d975e15d844b5b6e34c34e14665189ca3254",
+    "ReplicaLimit.lean": "10367211fafdac3936ba71345c8cf58fadbee2bc33d8a7a286e6ab808585b362",
+    "ReplicaPartition.lean": "0ab095a5f763db886a50fac425e1d59310b3380f2f3c3f6f68c3f6bc198de4cc",
+    "ScalarApproximation.lean": "a4093c6bd15351aaddb6268fe7c7708fe31573d69265fba8e8bc5f74addfd921",
+    "ScalarWitnessExponent.lean": "810770b6ddd51baa46b07486707713cfebd6aafaa0432087eb4bb9318e43702d",
+    "ScalarWitnessQualitative.lean": "9d9f4deb68c1e814669db1824443f2d1569776009e807058852274d78e7f196a",
+    "SchattenBasis.lean": "d3a266a2b9de2252bf37fbea94423770f7ea85b44b496c5f8917b98203d5a25a",
+    "SchattenEnsembleInterpolation.lean": "0117ebf5809c08537b59953dc3f63a8584d6dcbb78e42dd95be3d5cb28781038",
+    "SchattenFiniteSum.lean": "2acfc437cbf7946a943ab8a7aa33c3441e2e297e32941e972d8d12632625377b",
+    "SchattenHolder.lean": "b25dbb7811ed59bd64366543637935c2d8d21f172b065f0a99accf53493c950d",
+    "SchattenInequalities.lean": "4b5e24793e5caa077b35c6e0bad947ce6807a9ae8daeb06619b5fd811e6f5742",
+    "SchattenMeasurable.lean": "9f78a7b95500490d4d20788a51625aadd4cf8a1e3e6c2fdf183e568117397bdd",
+    "SchattenTriangle.lean": "0f25c0fbb047dd24d220a6d03b2b36e28877f97b09aa2bfb2afbe6366e925af7",
+    "SetoidPullback.lean": "7a40e0e5cf3c112487b94f8d2c921f4516d93ff5d2c08710326cffeb809121a7",
+    "SingletonMetric.lean": "99a33a1750ac10e8b0062a2c1d0519d706629717e8caa47902a2a6f42cea3a4c",
+    "SingularValueMoments.lean": "b0c02fd67451c9627cf14d7efcc2021fcc03f03ac39e5422202f3106b003c2ec",
+    "SpectralComparison.lean": "e6d0dc5aa0de1241ab0e0587df076d8f887d175eff53b9603d94303f28072d1e",
+    "TensorContractions.lean": "2eda3305d9b4502213559cde90d0b22bad5c6cfff78c7d133142d710f9c8a473",
+    "TensorNetworkWick.lean": "1da66b2e5f6f8187659a4659e8f82cb8b7f490594818871227a1f5924f7c5034",
+    "TensorScaling.lean": "194854e3fbf55e4a6e9ee9ca09131b206523c3c8a7c9aca20b34d9aa353137e3",
+    "TerminalFlow.lean": "d9fc9897e8b1b96e89ab2c17b743404af274ccece3bec5a6b0aa72fe0ad3d502",
+    "ThreeBoundarySewing.lean": "ee871a4346acb26de03c898b464234fa39ea49c3ad69cb041f547af02ba3a263",
+    "UnequalBoundary.lean": "326789013e0289ed6bdacac88fb0832d0e65f151ef29d94e8d719d1399b52246",
+    "UnequalMatrixFamilySewing.lean": "8c07bcc949c1139a548f2dc4bb3f9b57db48a1c779a42ccc79222368d2abd0e7",
+    "UnequalMatrixPowers.lean": "da17281d3aaa9b975ced116edda449eda77cbc671578901d344ccd74b97f0465",
+    "UnequalMatrixSewing.lean": "12ca790dc08e07731ed36ffc8424e5bbb8b251ac294261d1dc1b1a2219ece63f",
+    "UnequalNetworkEnergy.lean": "87318baed610aefd12d8ca76a4a7dc532ff9b2fbed9920d10e2515228bb77156",
+    "UnequalReplicaEnsemble.lean": "9cc11c6f833c95bca11135b378fecebb008c1dffd0aa3fe3e944922f832b5e62",
+    "UnequalReplicaMoment.lean": "467f5778ed73670af27d29d20849f1e63da70e96a165f0498655ed17b3ffc473",
+    "VonNeumannComparisonAssembly.lean": "b44fe6892214d1bfc2e614b6e323479197565dd8b6074f91859ab3fcc6282396",
+    "VonNeumannEntropyAssembly.lean": "2fdefe8a497ea8cb748aa516602f901e65a39cd9c9c4ec7121ca8c298eec6326",
+    "VonNeumannMatrix.lean": "ffea23a5f871fc32368e7c0562a02d9abf74dcb977eb311f2ad040957684ea23",
+    "VonNeumannNormalization.lean": "a11025c47edf137b7d2306c292bce9e4800620147d36f27f35e32357a226adad",
+    "WedgeContinuity.lean": "5ab39b069161a94a9a3eda7451d8b0de7e53bc2ac52c540001413f1f08f336b9",
+    "WedgeCut.lean": "0006b8282d0cf47aa27b9fc5c4925675fead289f4c337b45720e99d6dff1cca8",
+    "WedgeEffective.lean": "0fbdb851333c8445e73e1b513004c0d285264ee8a565d0aaf22534e260d68552",
+    "WedgeEndpoint.lean": "69884a91e4681355ff97812cf37e371f00ca7dcfa51e24527e57a16653525550",
+    "WedgeFlatness.lean": "2e22d338eb4ecc59f7f8f4afc806629c9c85685b9178551a2ecd26f5baa1b0a1",
+    "WedgeGeometric.lean": "e92d4602757ae5489aa607b9763c2833ebe355a0589da1667f3447eca5e56042",
+    "WedgeHolder.lean": "b379c6b5632ac4066d0dfd1e148c995b7c1eacb7a420bba411fb067a6ecd1e03",
+    "WedgeJoint.lean": "988969df224505b2ed15c1f3cc61d6bf747c345c22d505cfa9dced5f0b7a1d5f",
+    "WedgeMinimum.lean": "28eca16e2ae34b1cc40a9b828adf0ad3be26b0a404a9f9ede394a265849c5b40",
+    "WedgeNetworkMatrix.lean": "e1b2fd4731d15eb2479856a6fdc4a284af13631a2d9744ebad2cf12af0d408ec",
+    "WedgeOverlap.lean": "e546c4cd9438460ab1058f8db0a045085d83c3cb534871bfae7b2f774998e97f",
+    "WedgePhysical.lean": "b3065037f8efe82bf269a1d86da1b35b0849b65d6d6ac3160128921156df4fcf",
+    "WedgeRank.lean": "1f9fcedcec57de567f7a54dbdb965aa07b830ff42c3f494e12a76595dbea9553",
+    "WedgeRankSum.lean": "b740611166ecbbb66c7b071e65d45a3b97982ffb21ca77b962530a56dcbfa5b6",
+    "WedgeRenyi.lean": "86b9e6a5c1f20e5b3880f7ab0c1e8d94bdff47e09130c8e1ce76e1ef8ef774d7",
+    "WedgeTail.lean": "08537f646b28cdb5826f8548a9d7e524583ce5115595c10f7f6e652611ed9099",
+    "WedgeTight.lean": "25473fcbe3513feaaca31c6cd033d8bfe5d873598d8f9613e4cc2a12bb1fdba7",
+    "WedgeTransfer.lean": "47a348f3af8908d80fc2c2310e753de76d947652db2e4099eacb0ab457acf6d7",
+    "WedgeVonNeumann.lean": "63a722070f64ce05ee395ae44dce268671c1f15cc6f6f129a885efcb158e7480",
+    "WedgeWeight.lean": "02c35a659fd3031cbca6ae2be2ecc060d79dcf4de16f156bc004b4d6484bc186",
+    "WeightedTriway.lean": "85ce1b587e8449f9966c037b26233c17e51b6d254f78d1612bc05bcf5759ceeb",
+    "triway/Triway.lean": "f71e039de3646a5e58beb91d5bfc7c3a752bdf5dac222c107bfe0c321395218a"
+  },
+  "verification_sha256": "9e5d4c231f5ff561e9bd7ca13f47e3870a4069c01dfc810f539c8fa6b62575db",
+  "project_cache_reused": false,
+  "external_dependencies": "Existing mathlib v4.19.0 cache and its dependencies. Upstream dependencies were not rebuilt.",
+  "method": "Each project source was compiled with lean -j2 --root=<project> -o <lib>/<module>.olean <project>/<module>.lean, in dependency order, up to five workers. LEAN_PATH contained a fresh project library and external dependency libraries. Successful compiler output concatenated in check.sh order, then audit_verification.py and audit_dependencies.py were run.",
+  "module_order_for_log": [
+    "ApproximationTransfer",
+    "CenteredWick",
+    "Coarea",
+    "CorrectedCutoff",
+    "FiniteCutGap",
+    "FinitePowerAsymptotics",
+    "FiniteRealReplica",
+    "GaussianDifferenceCube",
+    "GaussianMoments",
+    "Lemma32Counterexample",
+    "MomentTail",
+    "NetworkRankFactorization",
+    "PartitionContraction",
+    "PermutationLength",
+    "PurificationTaylor",
+    "RealIndexEnvelope",
+    "Realignment",
+    "ReplicaLimit",
+    "SpectralComparison",
+    "TensorScaling",
+    "triway/Triway",
+    "BoundaryPermutations",
+    "ComplexReplicaBranch",
+    "CutGapCoarea",
+    "FiniteComponentTailLimit",
+    "GaussianDifferenceCubeFin",
+    "GaussianRotation",
+    "GaussianSmallBall",
+    "GaussianStein",
+    "NetworkReplicaPairing",
+    "NormalizedReplica",
+    "PolynomialDifference",
+    "PolynomialExponent",
+    "RealIndexDual",
+    "RealMomentInterpolation",
+    "RegionRestriction",
+    "ReplicaEnvelope",
+    "SetoidPullback",
+    "ComplexGaussianMoments",
+    "GaussianAffineSmallBall",
+    "GaussianHermite",
+    "GaussianPolynomialNull",
+    "GaussianPolynomialSublevel",
+    "GaussianQuadraticSmallBall",
+    "NetworkPolynomialParts",
+    "PermutationCoarea",
+    "PolynomialGaussianDifference",
+    "RankMomentBound",
+    "RealReplicaLimit",
+    "ReflectedState",
+    "ScalarWitnessExponent",
+    "ComplexGaussianWick",
+    "DensityEntropy",
+    "GaussianDifferenceBlocks",
+    "GaussianHermiteTensor",
+    "GaussianOrthogonal",
+    "HermitianMomentTail",
+    "PhysicalNormalization",
+    "ScalarWitnessQualitative",
+    "SingletonMetric",
+    "SingularValueMoments",
+    "WeightedTriway",
+    "AnchoredDualLift",
+    "EntropyContinuity",
+    "GaussianDifferenceNorm",
+    "GaussianHaarRadial",
+    "GaussianPSD",
+    "GaussianPolynomialCube",
+    "GaussianPolynomialVariance",
+    "M2UpperBound",
+    "MatrixSpectralBounds",
+    "PermutationPartition",
+    "RandomApproximation",
+    "SchattenInequalities",
+    "TensorNetworkWick",
+    "ActiveAnchoring",
+    "FrobeniusComparisonProbability",
+    "GaussianHaarDensity",
+    "GaussianMultilinearSmallBall",
+    "GaussianPolynomialInduction",
+    "GramTraceDistance",
+    "NetworkReplicaMatrix",
+    "PathFlowBound",
+    "ScalarApproximation",
+    "SchattenBasis",
+    "TensorContractions",
+    "CenteredNetworkWick",
+    "DualDiagramAsymptotics",
+    "FlowExistence",
+    "GaussianHaarComplex",
+    "GaussianMultilinearFin",
+    "GaussianPolynomialMeanSmallBall",
+    "NetworkPolynomial",
+    "NetworkReplicaGraph",
+    "SchattenHolder",
+    "CenteredNetworkBlocks",
+    "CenteredNetworkReplica",
+    "FlowDecomposition",
+    "GaussianHaar",
+    "GaussianPolynomialTopSmallBall",
+    "NetworkPolynomialNonzero",
+    "NetworkPolynomialWitness",
+    "NetworkReplicaSewing",
+    "SchattenTriangle",
+    "CenteredNetworkBlockReplica",
+    "CenteredNetworkSingleBlock",
+    "CutGramMatrix",
+    "GaussianBlockConditional",
+    "GaussianHaarTensor",
+    "GaussianPolynomialSmallBall",
+    "SchattenMeasurable",
+    "TerminalFlow",
+    "CenteredNetworkDualReplica",
+    "CenteredNetworkSingleton",
+    "CutGramReplica",
+    "GaussianBlockFamilyConditional",
+    "GaussianPolynomialConditional",
+    "MatrixCFCMeasurable",
+    "MatrixPurificationApprox",
+    "PhysicalMatrixEntropy",
+    "QuotientCut",
+    "BlockQuotient",
+    "CutGramExpansion",
+    "CutGramGap",
+    "CutGramHermitian",
+    "HaarReflectedEntropy",
+    "NetworkPolynomialPurification",
+    "NetworkReplicaDualEnsemble",
+    "NetworkReplicaDualSewing",
+    "PurificationNormalization",
+    "VonNeumannMatrix",
+    "AlmostSureEntropyTransfer",
+    "CenteredNetworkAmputation",
+    "CutGramCutGraph",
+    "CutGramMoment",
+    "GramSupportFlatness",
+    "HaarEntropyLimitTransfer",
+    "HaarVonNeumann",
+    "NetworkPolynomialRectangular",
+    "NetworkPolynomialSmallBall",
+    "NetworkReplicaDualMatrix",
+    "NetworkReplicaHermitian",
+    "ReplicaPartition",
+    "UnequalBoundary",
+    "VonNeumannEntropyAssembly",
+    "BlockSurvival",
+    "CutGramCardinality",
+    "CutGramComplement",
+    "CutGramCoordinates",
+    "CutGramTail",
+    "GramPairFlatness",
+    "NetworkComponentPolynomial",
+    "NetworkPolynomialIntegrable",
+    "NetworkPolynomialRectangularSmallBall",
+    "NetworkReplicaDualLimit",
+    "PurificationFamilyApprox",
+    "UnequalMatrixPowers",
+    "UnequalNetworkEnergy",
+    "BlockSurvivalEnergy",
+    "CenteredNetworkTwoReplica",
+    "CutGramBond",
+    "CutGramGaussianCoordinates",
+    "CutGramOperatorTail",
+    "CutGramReindex",
+    "EffectiveCutFlatness",
+    "EffectiveCutMeasurable",
+    "MatrixEntropyAssembly",
+    "PolynomialCutPurification",
+    "SchattenEnsembleInterpolation",
+    "UnequalMatrixSewing",
+    "CenteredNetworkFrobenius",
+    "CutGramBoundaryCoordinates",
+    "CutGramEffectiveAlgebra",
+    "CutGramIdentity",
+    "CutGramSumTail",
+    "MatrixBlockConditional",
+    "MatrixTwistConjugation",
+    "MatrixWordExpansion",
+    "NetworkPolynomialExponent",
+    "PolynomialGramPurification",
+    "PurificationEntropyAssembly",
+    "PurityEntropyAssembly",
+    "ReplicaEntropyScales",
+    "SchattenFiniteSum",
+    "UnequalReplicaMoment",
+    "CenteredNetworkNormalization",
+    "CutGramRightTail",
+    "GaussianConditionalPolynomial",
+    "GaussianHoeffding",
+    "GaussianPurificationEntropy",
+    "PurificationLinearComparison",
+    "ReflectedEntropyNormalization",
+    "ThreeBoundarySewing",
+    "UnequalReplicaEnsemble",
+    "CenteredNetworkGraphRank",
+    "CutGramFactorization",
+    "CutGramFlatness",
+    "GaussianEffectivePurificationEntropy",
+    "GraphBoundarySewing",
+    "NetworkPartialTraceKernel",
+    "PhysicalEffectiveEntropyTransfer",
+    "VonNeumannNormalization",
+    "CenteredNetworkPhysicalRank",
+    "CutGramAmplitude",
+    "CutGramFlatnessTail",
+    "CutGramLaw",
+    "NetworkHaarEntropy",
+    "UnequalMatrixFamilySewing",
+    "CutGramAmplitudeCoordinates",
+    "CutGramRawFlatness",
+    "MixedBlockConditional",
+    "NetworkBoundaryReindex",
+    "NetworkVonNeumannHaar",
+    "CenteredNetworkDualMoment",
+    "CutGramFlatnessLimit",
+    "CutGramNormInstances",
+    "CutGramNormalization",
+    "CutGramPairAmplitude",
+    "NetworkComponentGeometry",
+    "NetworkReplicaDimensions",
+    "PhysicalMixedConditional",
+    "CenteredNetworkNonzero",
+    "CutGramEffectiveNetwork",
+    "NetworkFiniteOptimization",
+    "NetworkReplicaPhysicalCorrelation",
+    "CutGramEffectiveTail",
+    "NetworkReplicaTaylorCorrelation",
+    "CutGramGroupedEffective",
+    "NetworkReplicaRawPolynomial",
+    "CenteredNetworkComparison",
+    "CutGramPhysicalEffective",
+    "NetworkReplicaMomentInputs",
+    "NetworkReplicaNonzero",
+    "PhysicalCenteredPowers",
+    "CenteredNetworkPhysicalComparison",
+    "NetworkEffectiveEntropy",
+    "NetworkReplicaEntropyAssembly",
+    "NetworkReplicaGaussianNonzero",
+    "NetworkTerminalGeometry",
+    "PhysicalCenteredMomentScaling",
+    "CenteredNetworkComparisonNormalization",
+    "NetworkEntropyLimit",
+    "NetworkVonNeumannEffective",
+    "PhysicalTaylorMoment",
+    "CenteredNetworkEndpointComparison",
+    "CenteredNetworkSingletonAlgebra",
+    "PhysicalTaylorComponentIdentity",
+    "PhysicalTaylorPolynomial",
+    "CenteredNetworkSingletonMoment",
+    "PhysicalTaylorInterpolation",
+    "VonNeumannComparisonAssembly",
+    "CenteredNetworkPurity",
+    "PhysicalTaylorPrimary",
+    "OrdinaryNetworkEntropy",
+    "OrdinaryNetworkVonNeumann",
+    "NetworkTriwayEnvelope",
+    "CanonicalSqrtComparison",
+    "CanonicalPhysicalObservable",
+    "CanonicalTwoCopy",
+    "CanonicalNetworkVonNeumann",
+    "CandidateNetworkMoment",
+    "CandidateRenyiBounds",
+    "CandidateEntropyProbability",
+    "CandidateNetworkEntropy",
+    "CandidateOrthogonality",
+    "CandidateChannelOrthogonality",
+    "CandidateEffectiveDescription",
+    "CandidateMixtureBound",
+    "CandidateNetworkMixture",
+    "WedgeMinimum",
+    "WedgeFlatness",
+    "WedgeEndpoint",
+    "WedgeRankSum",
+    "WedgeRank",
+    "WedgeOverlap",
+    "WedgeHolder",
+    "WedgeCut",
+    "WedgeWeight",
+    "WedgeTail",
+    "WedgeGeometric",
+    "WedgeTight",
+    "WedgeTransfer",
+    "WedgeEffective",
+    "WedgeNetworkMatrix",
+    "WedgePhysical",
+    "WedgeRenyi",
+    "WedgeContinuity",
+    "WedgeVonNeumann",
+    "WedgeJoint",
+    "ReflectedEntropy",
+    "AxiomAudit"
+  ],
+  "project_modules": 291,
+  "build_completed_utc": "2026-12-14T14:51:09.947724+00:00",
+  "audit_date_utc": "2026-12-14T14:51:50.535110+00:00",
+  "mathlib": "v4.19.0",
+  "mathlib_source_check": {
+    "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/refs/tags/v4.19.0",
+    "archive_SHA256": "fd6bd32a498dcf50a28df78270838ae7b995f25cbd03beec4b3b79f31c3df550",
+    "method": "Byte comparison of Mathlib.lean, the Mathlib/**/*.lean tree, lean-toolchain, lakefile.lean and lake-manifest.json to the locally available external checkout. No recompile or verification of all external binaries.",
+    "matched": 6309,
+    "total_files": 6309,
+    "different": [],
+    "missing": [],
+    "extra": [],
+    "source_list_sha256": "ce8e7b1ef2b0a369cfd85bcda9fcca59e9e4f4a3fee7b68aad4b0007da4d7667",
+    "git_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "lake_manifest_sha256": "5c6421b650bc87a2427a892a39e5522dc44543ca4ac1bd6e9f08d536c044a752",
+    "declared_dependency_revisions": {
+      "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+      "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+    }
+  },
+  "compilation_completion_order": [
+    {
+      "module": "FiniteCutGap",
+      "finished_utc": "2026-12-14T14:45:02.789154+00:00"
+    },
+    {
+      "module": "Coarea",
+      "finished_utc": "2026-12-14T14:45:02.906911+00:00"
+    },
+    {
+      "module": "CenteredWick",
+      "finished_utc": "2026-12-14T14:45:03.089159+00:00"
+    },
+    {
+      "module": "CorrectedCutoff",
+      "finished_utc": "2026-12-14T14:45:03.890355+00:00"
+    },
+    {
+      "module": "FinitePowerAsymptotics",
+      "finished_utc": "2026-12-14T14:45:04.485526+00:00"
+    },
+    {
+      "module": "ApproximationTransfer",
+      "finished_utc": "2026-12-14T14:45:04.909876+00:00"
+    },
+    {
+      "module": "FiniteRealReplica",
+      "finished_utc": "2026-12-14T14:45:07.193590+00:00"
+    },
+    {
+      "module": "NetworkRankFactorization",
+      "finished_utc": "2026-12-14T14:45:09.159947+00:00"
+    },
+    {
+      "module": "MomentTail",
+      "finished_utc": "2026-12-14T14:45:09.818834+00:00"
+    },
+    {
+      "module": "GaussianDifferenceCube",
+      "finished_utc": "2026-12-14T14:45:10.728824+00:00"
+    },
+    {
+      "module": "Lemma32Counterexample",
+      "finished_utc": "2026-12-14T14:45:11.036813+00:00"
+    },
+    {
+      "module": "RealIndexEnvelope",
+      "finished_utc": "2026-12-14T14:45:12.284866+00:00"
+    },
+    {
+      "module": "PartitionContraction",
+      "finished_utc": "2026-12-14T14:45:13.057274+00:00"
+    },
+    {
+      "module": "PermutationLength",
+      "finished_utc": "2026-12-14T14:45:13.636593+00:00"
+    },
+    {
+      "module": "Realignment",
+      "finished_utc": "2026-12-14T14:45:14.156154+00:00"
+    },
+    {
+      "module": "ReplicaLimit",
+      "finished_utc": "2026-12-14T14:45:15.468511+00:00"
+    },
+    {
+      "module": "SpectralComparison",
+      "finished_utc": "2026-12-14T14:45:15.519577+00:00"
+    },
+    {
+      "module": "TensorScaling",
+      "finished_utc": "2026-12-14T14:45:15.525262+00:00"
+    },
+    {
+      "module": "triway.Triway",
+      "finished_utc": "2026-12-14T14:45:16.774095+00:00"
+    },
+    {
+      "module": "BoundaryPermutations",
+      "finished_utc": "2026-12-14T14:45:17.716211+00:00"
+    },
+    {
+      "module": "CutGapCoarea",
+      "finished_utc": "2026-12-14T14:45:18.001450+00:00"
+    },
+    {
+      "module": "FiniteComponentTailLimit",
+      "finished_utc": "2026-12-14T14:45:19.363785+00:00"
+    },
+    {
+      "module": "NetworkReplicaPairing",
+      "finished_utc": "2026-12-14T14:45:20.783979+00:00"
+    },
+    {
+      "module": "PurificationTaylor",
+      "finished_utc": "2026-12-14T14:45:21.027844+00:00"
+    },
+    {
+      "module": "GaussianDifferenceCubeFin",
+      "finished_utc": "2026-12-14T14:45:22.099300+00:00"
+    },
+    {
+      "module": "NormalizedReplica",
+      "finished_utc": "2026-12-14T14:45:22.192898+00:00"
+    },
+    {
+      "module": "PolynomialDifference",
+      "finished_utc": "2026-12-14T14:45:22.550175+00:00"
+    },
+    {
+      "module": "ComplexReplicaBranch",
+      "finished_utc": "2026-12-14T14:45:23.333091+00:00"
+    },
+    {
+      "module": "GaussianMoments",
+      "finished_utc": "2026-12-14T14:45:24.252106+00:00"
+    },
+    {
+      "module": "RegionRestriction",
+      "finished_utc": "2026-12-14T14:45:24.853768+00:00"
+    },
+    {
+      "module": "RealIndexDual",
+      "finished_utc": "2026-12-14T14:45:25.133448+00:00"
+    },
+    {
+      "module": "RealMomentInterpolation",
+      "finished_utc": "2026-12-14T14:45:25.699086+00:00"
+    },
+    {
+      "module": "PolynomialExponent",
+      "finished_utc": "2026-12-14T14:45:26.347634+00:00"
+    },
+    {
+      "module": "SetoidPullback",
+      "finished_utc": "2026-12-14T14:45:27.435791+00:00"
+    },
+    {
+      "module": "ReplicaEnvelope",
+      "finished_utc": "2026-12-14T14:45:27.719457+00:00"
+    },
+    {
+      "module": "PolynomialGaussianDifference",
+      "finished_utc": "2026-12-14T14:45:29.460117+00:00"
+    },
+    {
+      "module": "GaussianRotation",
+      "finished_utc": "2026-12-14T14:45:29.606555+00:00"
+    },
+    {
+      "module": "PermutationCoarea",
+      "finished_utc": "2026-12-14T14:45:29.714474+00:00"
+    },
+    {
+      "module": "RankMomentBound",
+      "finished_utc": "2026-12-14T14:45:31.363549+00:00"
+    },
+    {
+      "module": "RealReplicaLimit",
+      "finished_utc": "2026-12-14T14:45:32.102812+00:00"
+    },
+    {
+      "module": "GaussianStein",
+      "finished_utc": "2026-12-14T14:45:34.632241+00:00"
+    },
+    {
+      "module": "ScalarWitnessExponent",
+      "finished_utc": "2026-12-14T14:45:35.905218+00:00"
+    },
+    {
+      "module": "PhysicalNormalization",
+      "finished_utc": "2026-12-14T14:45:37.342756+00:00"
+    },
+    {
+      "module": "NetworkPolynomialParts",
+      "finished_utc": "2026-12-14T14:45:39.241059+00:00"
+    },
+    {
+      "module": "GaussianSmallBall",
+      "finished_utc": "2026-12-14T14:45:40.179615+00:00"
+    },
+    {
+      "module": "ScalarWitnessQualitative",
+      "finished_utc": "2026-12-14T14:45:41.789684+00:00"
+    },
+    {
+      "module": "GaussianPolynomialNull",
+      "finished_utc": "2026-12-14T14:45:46.855448+00:00"
+    },
+    {
+      "module": "ReflectedState",
+      "finished_utc": "2026-12-14T14:45:48.637382+00:00"
+    },
+    {
+      "module": "ComplexGaussianMoments",
+      "finished_utc": "2026-12-14T14:45:48.787912+00:00"
+    },
+    {
+      "module": "GaussianHermite",
+      "finished_utc": "2026-12-14T14:45:49.600585+00:00"
+    },
+    {
+      "module": "GaussianPolynomialSublevel",
+      "finished_utc": "2026-12-14T14:45:56.588431+00:00"
+    },
+    {
+      "module": "DensityEntropy",
+      "finished_utc": "2026-12-14T14:45:56.969031+00:00"
+    },
+    {
+      "module": "ComplexGaussianWick",
+      "finished_utc": "2026-12-14T14:45:57.792763+00:00"
+    },
+    {
+      "module": "GaussianQuadraticSmallBall",
+      "finished_utc": "2026-12-14T14:46:00.006197+00:00"
+    },
+    {
+      "module": "GaussianAffineSmallBall",
+      "finished_utc": "2026-12-14T14:46:00.651988+00:00"
+    },
+    {
+      "module": "SingletonMetric",
+      "finished_utc": "2026-12-14T14:46:00.784489+00:00"
+    },
+    {
+      "module": "HermitianMomentTail",
+      "finished_utc": "2026-12-14T14:46:01.756821+00:00"
+    },
+    {
+      "module": "WeightedTriway",
+      "finished_utc": "2026-12-14T14:46:03.200328+00:00"
+    },
+    {
+      "module": "AnchoredDualLift",
+      "finished_utc": "2026-12-14T14:46:06.346802+00:00"
+    },
+    {
+      "module": "GaussianOrthogonal",
+      "finished_utc": "2026-12-14T14:46:10.678854+00:00"
+    },
+    {
+      "module": "GaussianHaarRadial",
+      "finished_utc": "2026-12-14T14:46:14.610286+00:00"
+    },
+    {
+      "module": "SingularValueMoments",
+      "finished_utc": "2026-12-14T14:46:15.966679+00:00"
+    },
+    {
+      "module": "M2UpperBound",
+      "finished_utc": "2026-12-14T14:46:17.020705+00:00"
+    },
+    {
+      "module": "GaussianDifferenceBlocks",
+      "finished_utc": "2026-12-14T14:46:17.842118+00:00"
+    },
+    {
+      "module": "GaussianPolynomialCube",
+      "finished_utc": "2026-12-14T14:46:20.774068+00:00"
+    },
+    {
+      "module": "PermutationPartition",
+      "finished_utc": "2026-12-14T14:46:24.243677+00:00"
+    },
+    {
+      "module": "MatrixSpectralBounds",
+      "finished_utc": "2026-12-14T14:46:25.266409+00:00"
+    },
+    {
+      "module": "GaussianPSD",
+      "finished_utc": "2026-12-14T14:46:27.448709+00:00"
+    },
+    {
+      "module": "RandomApproximation",
+      "finished_utc": "2026-12-14T14:46:27.647338+00:00"
+    },
+    {
+      "module": "EntropyContinuity",
+      "finished_utc": "2026-12-14T14:46:27.933487+00:00"
+    },
+    {
+      "module": "GaussianHermiteTensor",
+      "finished_utc": "2026-12-14T14:46:28.353337+00:00"
+    },
+    {
+      "module": "ActiveAnchoring",
+      "finished_utc": "2026-12-14T14:46:29.365494+00:00"
+    },
+    {
+      "module": "SchattenInequalities",
+      "finished_utc": "2026-12-14T14:46:32.128025+00:00"
+    },
+    {
+      "module": "GaussianHaarDensity",
+      "finished_utc": "2026-12-14T14:46:32.673825+00:00"
+    },
+    {
+      "module": "GaussianDifferenceNorm",
+      "finished_utc": "2026-12-14T14:46:33.252905+00:00"
+    },
+    {
+      "module": "FrobeniusComparisonProbability",
+      "finished_utc": "2026-12-14T14:46:35.228855+00:00"
+    },
+    {
+      "module": "GaussianPolynomialVariance",
+      "finished_utc": "2026-12-14T14:46:36.990436+00:00"
+    },
+    {
+      "module": "PathFlowBound",
+      "finished_utc": "2026-12-14T14:46:38.923248+00:00"
+    },
+    {
+      "module": "TensorNetworkWick",
+      "finished_utc": "2026-12-14T14:46:40.007409+00:00"
+    },
+    {
+      "module": "ScalarApproximation",
+      "finished_utc": "2026-12-14T14:46:40.220210+00:00"
+    },
+    {
+      "module": "GramTraceDistance",
+      "finished_utc": "2026-12-14T14:46:41.760258+00:00"
+    },
+    {
+      "module": "GaussianMultilinearSmallBall",
+      "finished_utc": "2026-12-14T14:46:41.868611+00:00"
+    },
+    {
+      "module": "GaussianPolynomialInduction",
+      "finished_utc": "2026-12-14T14:46:41.949484+00:00"
+    },
+    {
+      "module": "NetworkReplicaMatrix",
+      "finished_utc": "2026-12-14T14:46:42.099043+00:00"
+    },
+    {
+      "module": "DualDiagramAsymptotics",
+      "finished_utc": "2026-12-14T14:46:43.466222+00:00"
+    },
+    {
+      "module": "FlowExistence",
+      "finished_utc": "2026-12-14T14:46:45.472528+00:00"
+    },
+    {
+      "module": "GaussianHaarComplex",
+      "finished_utc": "2026-12-14T14:46:48.541234+00:00"
+    },
+    {
+      "module": "SchattenBasis",
+      "finished_utc": "2026-12-14T14:46:50.102500+00:00"
+    },
+    {
+      "module": "GaussianPolynomialMeanSmallBall",
+      "finished_utc": "2026-12-14T14:46:52.477219+00:00"
+    },
+    {
+      "module": "NetworkPolynomial",
+      "finished_utc": "2026-12-14T14:46:52.841002+00:00"
+    },
+    {
+      "module": "GaussianMultilinearFin",
+      "finished_utc": "2026-12-14T14:46:53.519311+00:00"
+    },
+    {
+      "module": "SchattenHolder",
+      "finished_utc": "2026-12-14T14:46:55.036358+00:00"
+    },
+    {
+      "module": "TensorContractions",
+      "finished_utc": "2026-12-14T14:46:55.612093+00:00"
+    },
+    {
+      "module": "FlowDecomposition",
+      "finished_utc": "2026-12-14T14:46:56.675635+00:00"
+    },
+    {
+      "module": "NetworkReplicaGraph",
+      "finished_utc": "2026-12-14T14:46:58.779448+00:00"
+    },
+    {
+      "module": "NetworkPolynomialNonzero",
+      "finished_utc": "2026-12-14T14:46:59.261733+00:00"
+    },
+    {
+      "module": "GaussianPolynomialTopSmallBall",
+      "finished_utc": "2026-12-14T14:47:00.139448+00:00"
+    },
+    {
+      "module": "NetworkPolynomialWitness",
+      "finished_utc": "2026-12-14T14:47:02.289812+00:00"
+    },
+    {
+      "module": "CenteredNetworkWick",
+      "finished_utc": "2026-12-14T14:47:02.672808+00:00"
+    },
+    {
+      "module": "GaussianHaar",
+      "finished_utc": "2026-12-14T14:47:02.744974+00:00"
+    },
+    {
+      "module": "CenteredNetworkReplica",
+      "finished_utc": "2026-12-14T14:47:08.390458+00:00"
+    },
+    {
+      "module": "GaussianPolynomialSmallBall",
+      "finished_utc": "2026-12-14T14:47:09.698525+00:00"
+    },
+    {
+      "module": "TerminalFlow",
+      "finished_utc": "2026-12-14T14:47:11.658622+00:00"
+    },
+    {
+      "module": "QuotientCut",
+      "finished_utc": "2026-12-14T14:47:14.446013+00:00"
+    },
+    {
+      "module": "GaussianHaarTensor",
+      "finished_utc": "2026-12-14T14:47:15.608028+00:00"
+    },
+    {
+      "module": "BlockQuotient",
+      "finished_utc": "2026-12-14T14:47:15.757158+00:00"
+    },
+    {
+      "module": "UnequalBoundary",
+      "finished_utc": "2026-12-14T14:47:17.130163+00:00"
+    },
+    {
+      "module": "SchattenTriangle",
+      "finished_utc": "2026-12-14T14:47:17.133947+00:00"
+    },
+    {
+      "module": "ReplicaPartition",
+      "finished_utc": "2026-12-14T14:47:17.279350+00:00"
+    },
+    {
+      "module": "BlockSurvival",
+      "finished_utc": "2026-12-14T14:47:18.244009+00:00"
+    },
+    {
+      "module": "UnequalMatrixPowers",
+      "finished_utc": "2026-12-14T14:47:18.826487+00:00"
+    },
+    {
+      "module": "UnequalNetworkEnergy",
+      "finished_utc": "2026-12-14T14:47:19.735302+00:00"
+    },
+    {
+      "module": "CenteredNetworkBlocks",
+      "finished_utc": "2026-12-14T14:47:20.570757+00:00"
+    },
+    {
+      "module": "BlockSurvivalEnergy",
+      "finished_utc": "2026-12-14T14:47:20.893066+00:00"
+    },
+    {
+      "module": "UnequalMatrixSewing",
+      "finished_utc": "2026-12-14T14:47:23.935444+00:00"
+    },
+    {
+      "module": "NetworkReplicaSewing",
+      "finished_utc": "2026-12-14T14:47:25.003985+00:00"
+    },
+    {
+      "module": "SchattenMeasurable",
+      "finished_utc": "2026-12-14T14:47:25.097904+00:00"
+    },
+    {
+      "module": "CutGramMatrix",
+      "finished_utc": "2026-12-14T14:47:27.012878+00:00"
+    },
+    {
+      "module": "CenteredNetworkBlockReplica",
+      "finished_utc": "2026-12-14T14:47:30.077484+00:00"
+    },
+    {
+      "module": "GaussianBlockConditional",
+      "finished_utc": "2026-12-14T14:47:30.229582+00:00"
+    },
+    {
+      "module": "CutGramReplica",
+      "finished_utc": "2026-12-14T14:47:30.681071+00:00"
+    },
+    {
+      "module": "MatrixCFCMeasurable",
+      "finished_utc": "2026-12-14T14:47:31.254860+00:00"
+    },
+    {
+      "module": "CenteredNetworkSingleBlock",
+      "finished_utc": "2026-12-14T14:47:31.280252+00:00"
+    },
+    {
+      "module": "GaussianPolynomialConditional",
+      "finished_utc": "2026-12-14T14:47:32.987377+00:00"
+    },
+    {
+      "module": "GaussianBlockFamilyConditional",
+      "finished_utc": "2026-12-14T14:47:36.724912+00:00"
+    },
+    {
+      "module": "PhysicalMatrixEntropy",
+      "finished_utc": "2026-12-14T14:47:37.739750+00:00"
+    },
+    {
+      "module": "CenteredNetworkSingleton",
+      "finished_utc": "2026-12-14T14:47:38.508400+00:00"
+    },
+    {
+      "module": "CutGramExpansion",
+      "finished_utc": "2026-12-14T14:47:38.607355+00:00"
+    },
+    {
+      "module": "MatrixPurificationApprox",
+      "finished_utc": "2026-12-14T14:47:38.795782+00:00"
+    },
+    {
+      "module": "CutGramGap",
+      "finished_utc": "2026-12-14T14:47:39.381957+00:00"
+    },
+    {
+      "module": "CenteredNetworkDualReplica",
+      "finished_utc": "2026-12-14T14:47:40.796007+00:00"
+    },
+    {
+      "module": "CutGramHermitian",
+      "finished_utc": "2026-12-14T14:47:40.979921+00:00"
+    },
+    {
+      "module": "NetworkPolynomialPurification",
+      "finished_utc": "2026-12-14T14:47:41.474642+00:00"
+    },
+    {
+      "module": "PurificationNormalization",
+      "finished_utc": "2026-12-14T14:47:42.025530+00:00"
+    },
+    {
+      "module": "NetworkReplicaDualSewing",
+      "finished_utc": "2026-12-14T14:47:43.311457+00:00"
+    },
+    {
+      "module": "CutGramCutGraph",
+      "finished_utc": "2026-12-14T14:47:43.656361+00:00"
+    },
+    {
+      "module": "NetworkReplicaDualEnsemble",
+      "finished_utc": "2026-12-14T14:47:44.239333+00:00"
+    },
+    {
+      "module": "CenteredNetworkAmputation",
+      "finished_utc": "2026-12-14T14:47:44.886026+00:00"
+    },
+    {
+      "module": "HaarReflectedEntropy",
+      "finished_utc": "2026-12-14T14:47:45.665138+00:00"
+    },
+    {
+      "module": "VonNeumannMatrix",
+      "finished_utc": "2026-12-14T14:47:47.193707+00:00"
+    },
+    {
+      "module": "NetworkPolynomialRectangular",
+      "finished_utc": "2026-12-14T14:47:47.735667+00:00"
+    },
+    {
+      "module": "GramSupportFlatness",
+      "finished_utc": "2026-12-14T14:47:48.914482+00:00"
+    },
+    {
+      "module": "HaarEntropyLimitTransfer",
+      "finished_utc": "2026-12-14T14:47:49.932580+00:00"
+    },
+    {
+      "module": "AlmostSureEntropyTransfer",
+      "finished_utc": "2026-12-14T14:47:51.519628+00:00"
+    },
+    {
+      "module": "CutGramMoment",
+      "finished_utc": "2026-12-14T14:47:52.769656+00:00"
+    },
+    {
+      "module": "NetworkPolynomialSmallBall",
+      "finished_utc": "2026-12-14T14:47:53.179222+00:00"
+    },
+    {
+      "module": "NetworkReplicaHermitian",
+      "finished_utc": "2026-12-14T14:47:53.283169+00:00"
+    },
+    {
+      "module": "HaarVonNeumann",
+      "finished_utc": "2026-12-14T14:47:53.903777+00:00"
+    },
+    {
+      "module": "NetworkReplicaDualMatrix",
+      "finished_utc": "2026-12-14T14:47:54.367618+00:00"
+    },
+    {
+      "module": "CutGramComplement",
+      "finished_utc": "2026-12-14T14:47:54.608201+00:00"
+    },
+    {
+      "module": "CutGramCardinality",
+      "finished_utc": "2026-12-14T14:47:54.838250+00:00"
+    },
+    {
+      "module": "CutGramCoordinates",
+      "finished_utc": "2026-12-14T14:47:55.105421+00:00"
+    },
+    {
+      "module": "NetworkComponentPolynomial",
+      "finished_utc": "2026-12-14T14:47:57.296030+00:00"
+    },
+    {
+      "module": "VonNeumannEntropyAssembly",
+      "finished_utc": "2026-12-14T14:47:57.399806+00:00"
+    },
+    {
+      "module": "GramPairFlatness",
+      "finished_utc": "2026-12-14T14:47:57.764762+00:00"
+    },
+    {
+      "module": "NetworkReplicaDualLimit",
+      "finished_utc": "2026-12-14T14:48:00.125205+00:00"
+    },
+    {
+      "module": "CutGramTail",
+      "finished_utc": "2026-12-14T14:48:00.339417+00:00"
+    },
+    {
+      "module": "CutGramBond",
+      "finished_utc": "2026-12-14T14:48:01.458004+00:00"
+    },
+    {
+      "module": "NetworkPolynomialIntegrable",
+      "finished_utc": "2026-12-14T14:48:02.130462+00:00"
+    },
+    {
+      "module": "NetworkPolynomialRectangularSmallBall",
+      "finished_utc": "2026-12-14T14:48:02.152085+00:00"
+    },
+    {
+      "module": "CenteredNetworkTwoReplica",
+      "finished_utc": "2026-12-14T14:48:02.850069+00:00"
+    },
+    {
+      "module": "PurificationFamilyApprox",
+      "finished_utc": "2026-12-14T14:48:05.421623+00:00"
+    },
+    {
+      "module": "EffectiveCutFlatness",
+      "finished_utc": "2026-12-14T14:48:05.470078+00:00"
+    },
+    {
+      "module": "CutGramGaussianCoordinates",
+      "finished_utc": "2026-12-14T14:48:05.913306+00:00"
+    },
+    {
+      "module": "CutGramOperatorTail",
+      "finished_utc": "2026-12-14T14:48:05.936902+00:00"
+    },
+    {
+      "module": "CutGramReindex",
+      "finished_utc": "2026-12-14T14:48:07.470074+00:00"
+    },
+    {
+      "module": "PolynomialCutPurification",
+      "finished_utc": "2026-12-14T14:48:09.456216+00:00"
+    },
+    {
+      "module": "EffectiveCutMeasurable",
+      "finished_utc": "2026-12-14T14:48:09.587409+00:00"
+    },
+    {
+      "module": "CenteredNetworkFrobenius",
+      "finished_utc": "2026-12-14T14:48:10.399807+00:00"
+    },
+    {
+      "module": "CutGramBoundaryCoordinates",
+      "finished_utc": "2026-12-14T14:48:10.723802+00:00"
+    },
+    {
+      "module": "MatrixEntropyAssembly",
+      "finished_utc": "2026-12-14T14:48:11.390486+00:00"
+    },
+    {
+      "module": "CutGramEffectiveAlgebra",
+      "finished_utc": "2026-12-14T14:48:13.060900+00:00"
+    },
+    {
+      "module": "CutGramSumTail",
+      "finished_utc": "2026-12-14T14:48:14.235623+00:00"
+    },
+    {
+      "module": "MatrixBlockConditional",
+      "finished_utc": "2026-12-14T14:48:15.176344+00:00"
+    },
+    {
+      "module": "CutGramIdentity",
+      "finished_utc": "2026-12-14T14:48:16.092991+00:00"
+    },
+    {
+      "module": "MatrixWordExpansion",
+      "finished_utc": "2026-12-14T14:48:16.697605+00:00"
+    },
+    {
+      "module": "SchattenEnsembleInterpolation",
+      "finished_utc": "2026-12-14T14:48:16.947511+00:00"
+    },
+    {
+      "module": "MatrixTwistConjugation",
+      "finished_utc": "2026-12-14T14:48:18.223981+00:00"
+    },
+    {
+      "module": "PolynomialGramPurification",
+      "finished_utc": "2026-12-14T14:48:18.391966+00:00"
+    },
+    {
+      "module": "ReplicaEntropyScales",
+      "finished_utc": "2026-12-14T14:48:20.531284+00:00"
+    },
+    {
+      "module": "PurityEntropyAssembly",
+      "finished_utc": "2026-12-14T14:48:20.541067+00:00"
+    },
+    {
+      "module": "NetworkPolynomialExponent",
+      "finished_utc": "2026-12-14T14:48:20.664263+00:00"
+    },
+    {
+      "module": "UnequalReplicaMoment",
+      "finished_utc": "2026-12-14T14:48:23.302367+00:00"
+    },
+    {
+      "module": "CenteredNetworkNormalization",
+      "finished_utc": "2026-12-14T14:48:23.545578+00:00"
+    },
+    {
+      "module": "PurificationEntropyAssembly",
+      "finished_utc": "2026-12-14T14:48:23.652340+00:00"
+    },
+    {
+      "module": "SchattenFiniteSum",
+      "finished_utc": "2026-12-14T14:48:24.521007+00:00"
+    },
+    {
+      "module": "CutGramRightTail",
+      "finished_utc": "2026-12-14T14:48:25.320002+00:00"
+    },
+    {
+      "module": "GaussianPurificationEntropy",
+      "finished_utc": "2026-12-14T14:48:26.523667+00:00"
+    },
+    {
+      "module": "ThreeBoundarySewing",
+      "finished_utc": "2026-12-14T14:48:27.800817+00:00"
+    },
+    {
+      "module": "GaussianHoeffding",
+      "finished_utc": "2026-12-14T14:48:27.925195+00:00"
+    },
+    {
+      "module": "PurificationLinearComparison",
+      "finished_utc": "2026-12-14T14:48:29.743790+00:00"
+    },
+    {
+      "module": "GaussianConditionalPolynomial",
+      "finished_utc": "2026-12-14T14:48:29.925822+00:00"
+    },
+    {
+      "module": "CenteredNetworkGraphRank",
+      "finished_utc": "2026-12-14T14:48:30.583546+00:00"
+    },
+    {
+      "module": "ReflectedEntropyNormalization",
+      "finished_utc": "2026-12-14T14:48:30.857461+00:00"
+    },
+    {
+      "module": "UnequalReplicaEnsemble",
+      "finished_utc": "2026-12-14T14:48:31.419509+00:00"
+    },
+    {
+      "module": "CutGramFlatness",
+      "finished_utc": "2026-12-14T14:48:32.618203+00:00"
+    },
+    {
+      "module": "GraphBoundarySewing",
+      "finished_utc": "2026-12-14T14:48:32.782374+00:00"
+    },
+    {
+      "module": "GaussianEffectivePurificationEntropy",
+      "finished_utc": "2026-12-14T14:48:33.400551+00:00"
+    },
+    {
+      "module": "NetworkPartialTraceKernel",
+      "finished_utc": "2026-12-14T14:48:33.900554+00:00"
+    },
+    {
+      "module": "PhysicalEffectiveEntropyTransfer",
+      "finished_utc": "2026-12-14T14:48:34.573339+00:00"
+    },
+    {
+      "module": "CutGramFlatnessTail",
+      "finished_utc": "2026-12-14T14:48:35.987709+00:00"
+    },
+    {
+      "module": "CutGramFactorization",
+      "finished_utc": "2026-12-14T14:48:36.577130+00:00"
+    },
+    {
+      "module": "VonNeumannNormalization",
+      "finished_utc": "2026-12-14T14:48:37.314525+00:00"
+    },
+    {
+      "module": "CutGramAmplitude",
+      "finished_utc": "2026-12-14T14:48:38.222624+00:00"
+    },
+    {
+      "module": "CutGramLaw",
+      "finished_utc": "2026-12-14T14:48:39.262888+00:00"
+    },
+    {
+      "module": "UnequalMatrixFamilySewing",
+      "finished_utc": "2026-12-14T14:48:39.799676+00:00"
+    },
+    {
+      "module": "CenteredNetworkPhysicalRank",
+      "finished_utc": "2026-12-14T14:48:40.011836+00:00"
+    },
+    {
+      "module": "CutGramAmplitudeCoordinates",
+      "finished_utc": "2026-12-14T14:48:40.265762+00:00"
+    },
+    {
+      "module": "NetworkHaarEntropy",
+      "finished_utc": "2026-12-14T14:48:41.111721+00:00"
+    },
+    {
+      "module": "NetworkBoundaryReindex",
+      "finished_utc": "2026-12-14T14:48:41.829022+00:00"
+    },
+    {
+      "module": "CutGramPairAmplitude",
+      "finished_utc": "2026-12-14T14:48:41.848053+00:00"
+    },
+    {
+      "module": "NetworkReplicaDimensions",
+      "finished_utc": "2026-12-14T14:48:44.147147+00:00"
+    },
+    {
+      "module": "CutGramRawFlatness",
+      "finished_utc": "2026-12-14T14:48:45.218114+00:00"
+    },
+    {
+      "module": "MixedBlockConditional",
+      "finished_utc": "2026-12-14T14:48:45.271701+00:00"
+    },
+    {
+      "module": "NetworkVonNeumannHaar",
+      "finished_utc": "2026-12-14T14:48:45.389526+00:00"
+    },
+    {
+      "module": "CutGramNormalization",
+      "finished_utc": "2026-12-14T14:48:47.354122+00:00"
+    },
+    {
+      "module": "CenteredNetworkDualMoment",
+      "finished_utc": "2026-12-14T14:48:48.079843+00:00"
+    },
+    {
+      "module": "CutGramNormInstances",
+      "finished_utc": "2026-12-14T14:48:48.507746+00:00"
+    },
+    {
+      "module": "NetworkComponentGeometry",
+      "finished_utc": "2026-12-14T14:48:49.088327+00:00"
+    },
+    {
+      "module": "NetworkFiniteOptimization",
+      "finished_utc": "2026-12-14T14:48:50.375724+00:00"
+    },
+    {
+      "module": "CutGramFlatnessLimit",
+      "finished_utc": "2026-12-14T14:48:50.962061+00:00"
+    },
+    {
+      "module": "PhysicalMixedConditional",
+      "finished_utc": "2026-12-14T14:48:51.621073+00:00"
+    },
+    {
+      "module": "CenteredNetworkNonzero",
+      "finished_utc": "2026-12-14T14:48:54.037883+00:00"
+    },
+    {
+      "module": "NetworkReplicaPhysicalCorrelation",
+      "finished_utc": "2026-12-14T14:48:55.478186+00:00"
+    },
+    {
+      "module": "CanonicalSqrtComparison",
+      "finished_utc": "2026-12-14T14:48:56.004130+00:00"
+    },
+    {
+      "module": "WedgeTight",
+      "finished_utc": "2026-12-14T14:48:56.943121+00:00"
+    },
+    {
+      "module": "CutGramEffectiveNetwork",
+      "finished_utc": "2026-12-14T14:48:57.355323+00:00"
+    },
+    {
+      "module": "CandidateRenyiBounds",
+      "finished_utc": "2026-12-14T14:48:58.118008+00:00"
+    },
+    {
+      "module": "CutGramEffectiveTail",
+      "finished_utc": "2026-12-14T14:48:59.782749+00:00"
+    },
+    {
+      "module": "WedgeTransfer",
+      "finished_utc": "2026-12-14T14:49:00.090452+00:00"
+    },
+    {
+      "module": "WedgeEffective",
+      "finished_utc": "2026-12-14T14:49:02.439870+00:00"
+    },
+    {
+      "module": "CandidateEntropyProbability",
+      "finished_utc": "2026-12-14T14:49:02.733366+00:00"
+    },
+    {
+      "module": "NetworkReplicaTaylorCorrelation",
+      "finished_utc": "2026-12-14T14:49:04.235487+00:00"
+    },
+    {
+      "module": "CutGramGroupedEffective",
+      "finished_utc": "2026-12-14T14:49:06.227848+00:00"
+    },
+    {
+      "module": "CutGramPhysicalEffective",
+      "finished_utc": "2026-12-14T14:49:09.121361+00:00"
+    },
+    {
+      "module": "NetworkReplicaRawPolynomial",
+      "finished_utc": "2026-12-14T14:49:09.263314+00:00"
+    },
+    {
+      "module": "NetworkEffectiveEntropy",
+      "finished_utc": "2026-12-14T14:49:11.278210+00:00"
+    },
+    {
+      "module": "NetworkVonNeumannEffective",
+      "finished_utc": "2026-12-14T14:49:13.175847+00:00"
+    },
+    {
+      "module": "NetworkReplicaNonzero",
+      "finished_utc": "2026-12-14T14:49:15.596465+00:00"
+    },
+    {
+      "module": "PhysicalCenteredPowers",
+      "finished_utc": "2026-12-14T14:49:15.772380+00:00"
+    },
+    {
+      "module": "CenteredNetworkComparison",
+      "finished_utc": "2026-12-14T14:49:16.513958+00:00"
+    },
+    {
+      "module": "NetworkReplicaMomentInputs",
+      "finished_utc": "2026-12-14T14:49:22.141050+00:00"
+    },
+    {
+      "module": "NetworkReplicaGaussianNonzero",
+      "finished_utc": "2026-12-14T14:49:22.147628+00:00"
+    },
+    {
+      "module": "PhysicalCenteredMomentScaling",
+      "finished_utc": "2026-12-14T14:49:23.501584+00:00"
+    },
+    {
+      "module": "NetworkTerminalGeometry",
+      "finished_utc": "2026-12-14T14:49:23.720932+00:00"
+    },
+    {
+      "module": "NetworkReplicaEntropyAssembly",
+      "finished_utc": "2026-12-14T14:49:26.115413+00:00"
+    },
+    {
+      "module": "PhysicalTaylorMoment",
+      "finished_utc": "2026-12-14T14:49:27.439880+00:00"
+    },
+    {
+      "module": "CanonicalTwoCopy",
+      "finished_utc": "2026-12-14T14:49:27.521530+00:00"
+    },
+    {
+      "module": "CenteredNetworkPhysicalComparison",
+      "finished_utc": "2026-12-14T14:49:27.760404+00:00"
+    },
+    {
+      "module": "NetworkEntropyLimit",
+      "finished_utc": "2026-12-14T14:49:30.275571+00:00"
+    },
+    {
+      "module": "CanonicalPhysicalObservable",
+      "finished_utc": "2026-12-14T14:49:31.540127+00:00"
+    },
+    {
+      "module": "PhysicalTaylorPolynomial",
+      "finished_utc": "2026-12-14T14:49:32.648232+00:00"
+    },
+    {
+      "module": "WedgeNetworkMatrix",
+      "finished_utc": "2026-12-14T14:49:33.351227+00:00"
+    },
+    {
+      "module": "CenteredNetworkComparisonNormalization",
+      "finished_utc": "2026-12-14T14:49:34.478817+00:00"
+    },
+    {
+      "module": "CenteredNetworkSingletonAlgebra",
+      "finished_utc": "2026-12-14T14:49:36.642254+00:00"
+    },
+    {
+      "module": "CenteredNetworkEndpointComparison",
+      "finished_utc": "2026-12-14T14:49:38.373847+00:00"
+    },
+    {
+      "module": "PhysicalTaylorInterpolation",
+      "finished_utc": "2026-12-14T14:49:38.728547+00:00"
+    },
+    {
+      "module": "VonNeumannComparisonAssembly",
+      "finished_utc": "2026-12-14T14:49:40.515417+00:00"
+    },
+    {
+      "module": "CenteredNetworkSingletonMoment",
+      "finished_utc": "2026-12-14T14:49:44.156371+00:00"
+    },
+    {
+      "module": "CenteredNetworkPurity",
+      "finished_utc": "2026-12-14T14:49:47.603428+00:00"
+    },
+    {
+      "module": "CandidateNetworkMoment",
+      "finished_utc": "2026-12-14T14:49:50.277995+00:00"
+    },
+    {
+      "module": "OrdinaryNetworkVonNeumann",
+      "finished_utc": "2026-12-14T14:49:57.091870+00:00"
+    },
+    {
+      "module": "PhysicalTaylorComponentIdentity",
+      "finished_utc": "2026-12-14T14:50:00.103709+00:00"
+    },
+    {
+      "module": "CandidateNetworkEntropy",
+      "finished_utc": "2026-12-14T14:50:02.670462+00:00"
+    },
+    {
+      "module": "PhysicalTaylorPrimary",
+      "finished_utc": "2026-12-14T14:50:06.161882+00:00"
+    },
+    {
+      "module": "CandidateEffectiveDescription",
+      "finished_utc": "2026-12-14T14:50:07.643380+00:00"
+    },
+    {
+      "module": "OrdinaryNetworkEntropy",
+      "finished_utc": "2026-12-14T14:50:11.249129+00:00"
+    },
+    {
+      "module": "CandidateMixtureBound",
+      "finished_utc": "2026-12-14T14:50:13.325176+00:00"
+    },
+    {
+      "module": "NetworkTriwayEnvelope",
+      "finished_utc": "2026-12-14T14:50:14.638520+00:00"
+    },
+    {
+      "module": "WedgeMinimum",
+      "finished_utc": "2026-12-14T14:50:16.016243+00:00"
+    },
+    {
+      "module": "CandidateOrthogonality",
+      "finished_utc": "2026-12-14T14:50:16.473477+00:00"
+    },
+    {
+      "module": "WedgeFlatness",
+      "finished_utc": "2026-12-14T14:50:20.212531+00:00"
+    },
+    {
+      "module": "WedgeEndpoint",
+      "finished_utc": "2026-12-14T14:50:20.212827+00:00"
+    },
+    {
+      "module": "WedgeRankSum",
+      "finished_utc": "2026-12-14T14:50:23.133891+00:00"
+    },
+    {
+      "module": "WedgeRank",
+      "finished_utc": "2026-12-14T14:50:25.323704+00:00"
+    },
+    {
+      "module": "WedgeOverlap",
+      "finished_utc": "2026-12-14T14:50:28.434855+00:00"
+    },
+    {
+      "module": "CanonicalNetworkVonNeumann",
+      "finished_utc": "2026-12-14T14:50:29.409729+00:00"
+    },
+    {
+      "module": "CandidateChannelOrthogonality",
+      "finished_utc": "2026-12-14T14:50:30.512272+00:00"
+    },
+    {
+      "module": "WedgeHolder",
+      "finished_utc": "2026-12-14T14:50:30.880774+00:00"
+    },
+    {
+      "module": "WedgeCut",
+      "finished_utc": "2026-12-14T14:50:32.913347+00:00"
+    },
+    {
+      "module": "WedgeWeight",
+      "finished_utc": "2026-12-14T14:50:33.445303+00:00"
+    },
+    {
+      "module": "WedgeTail",
+      "finished_utc": "2026-12-14T14:50:35.177325+00:00"
+    },
+    {
+      "module": "WedgeGeometric",
+      "finished_utc": "2026-12-14T14:50:38.945940+00:00"
+    },
+    {
+      "module": "WedgePhysical",
+      "finished_utc": "2026-12-14T14:50:43.816092+00:00"
+    },
+    {
+      "module": "WedgeRenyi",
+      "finished_utc": "2026-12-14T14:50:46.574877+00:00"
+    },
+    {
+      "module": "WedgeContinuity",
+      "finished_utc": "2026-12-14T14:50:49.965490+00:00"
+    },
+    {
+      "module": "WedgeVonNeumann",
+      "finished_utc": "2026-12-14T14:50:54.036200+00:00"
+    },
+    {
+      "module": "WedgeJoint",
+      "finished_utc": "2026-12-14T14:50:56.763661+00:00"
+    },
+    {
+      "module": "CandidateNetworkMixture",
+      "finished_utc": "2026-12-14T14:51:05.886226+00:00"
+    },
+    {
+      "module": "ReflectedEntropy",
+      "finished_utc": "2026-12-14T14:51:06.828184+00:00"
+    },
+    {
+      "module": "AxiomAudit",
+      "finished_utc": "2026-12-14T14:51:09.947724+00:00"
+    }
+  ],
+  "lean_commit": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "manuscript": {
+    "filename": "main.tex",
+    "sha256": "d9fa060eb1df7b4383dbd64ae98afc786e0e8d018add0a673693b223ee911da1",
+    "bytes": 54671,
+    "description": "Paper used for the statement comparison. Only its digest is supplied."
+  },
+  "statement_export": {
+    "command": "lean --trust=0 --stdin < ../ReadStatements.lean.txt",
+    "sha256": "93caa8bb8988ac180d41a218bfae0a31e99d00af94fdd8e832400fc0f6767615"
+  },
+  "dependency_membership_checks": {
+    "WedgeTight.network_tight_triway": [
+      "WedgeTight.physical_lower",
+      "WedgeOverlap.geometric_moment_lower",
+      "PhysicalTaylorMoment.taylor_integer_moment_upper",
+      "PhysicalTaylorInterpolation.taylor_real_moment_upper",
+      "PhysicalTaylorPrimary.taylor_component_primary_upper",
+      "WedgeMinimum.exists_inner_minimizer",
+      "WedgeFlatness.inside_flat",
+      "WedgeOverlap.raw_supported",
+      "WedgeOverlap.uniform_weight",
+      "WedgeRank.gram_rank",
+      "WedgeOverlap.rank_holder",
+      "NetworkTriwayEnvelope.replica_envelope_eq_triwayMinimum",
+      "NetworkHaarEntropy.gaussian_haar_bad_event_eq"
+    ],
+    "WedgeTight.joint_network_tight": [
+      "WedgeTight.network_tight_vonNeumann",
+      "WedgeTight.network_tight_triway",
+      "WedgeMinimum.interval",
+      "WedgeEndpoint.sandwich"
+    ],
+    "WedgeTight.network_tight_vonNeumann": [
+      "WedgeTight.network_tight_triway",
+      "WedgeMinimum.interval",
+      "WedgeEndpoint.sandwich",
+      "NetworkVonNeumannHaar.gaussian_haar_vonNeumann_bad_event_eq"
+    ],
+    "CandidateNetworkEntropy.candidate_network_entropy_limit": [
+      "CandidateNetworkEntropy.coefficient_mean",
+      "CandidateNetworkMoment.candidate_integer_moment_upper",
+      "CenteredNetworkDualMoment.normalizedCoefficient_rank_flat",
+      "GaussianPolynomialSmallBall.gaussian_varying_dimension_mean_sublevel_tendsto_zero"
+    ]
+  }
+}

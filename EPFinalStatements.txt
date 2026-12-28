@@ -1,0 +1,409 @@
+def EntanglementOfPurification.achievable.{u, v} : {A : Type u} →
+  {B : Type v} → [inst : Fintype A] → [inst : Fintype B] → Matrix (Prod A B) (Prod A B) Complex → Set Real :=
+fun {A} {B} [inst : Fintype A] [inst_1 : Fintype B] ρ =>
+  @setOf Real fun s =>
+    ∃ m n M,
+      And
+        (@Eq Real
+          (@ReflectedEntropy.ReflectedState.frobeniusSq (Prod A B) (Prod (Fin m) (Fin n))
+            (@instFintypeProd A B inst inst_1) (@instFintypeProd (Fin m) (Fin n) (Fin.fintype m) (Fin.fintype n)) M)
+          (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+        (And
+          (@Eq (Matrix (Prod A B) (Prod A B) Complex)
+            (@HMul.hMul (Matrix (Prod A B) (Prod (Fin m) (Fin n)) Complex)
+              (Matrix (Prod (Fin m) (Fin n)) (Prod A B) Complex) (Matrix (Prod A B) (Prod A B) Complex)
+              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Prod A B) (Prod (Fin m) (Fin n)) (Prod A B) Complex
+                (@instFintypeProd (Fin m) (Fin n) (Fin.fintype m) (Fin.fintype n)) Complex.instMul
+                (@ENormedAddCommMonoid.toAddCommMonoid Complex
+                  (@UniformSpace.toTopologicalSpace Complex
+                    (@PseudoMetricSpace.toUniformSpace Complex
+                      (@SeminormedRing.toPseudoMetricSpace Complex
+                        (@SeminormedCommRing.toSeminormedRing Complex
+                          (@NormedCommRing.toSeminormedCommRing Complex
+                            (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+                  (@NormedAddCommGroup.toENormedAddCommMonoid Complex Complex.instNormedAddCommGroup)))
+              M
+              (@Matrix.conjTranspose (Prod A B) (Prod (Fin m) (Fin n)) Complex
+                (@InvolutiveStar.toStar Complex
+                  (@StarAddMonoid.toInvolutiveStar Complex
+                    (@AddCommMonoid.toAddMonoid Complex
+                      (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex
+                        (@NonUnitalNonAssocCommSemiring.toNonUnitalNonAssocSemiring Complex
+                          (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring Complex
+                            (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex
+                              (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                                (@NonUnitalCommCStarAlgebra.toNonUnitalNormedCommRing Complex
+                                  (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex
+                                    instCommCStarAlgebraComplex))))))))
+                    (@StarRing.toStarAddMonoid Complex
+                      (@NonUnitalNonAssocCommSemiring.toNonUnitalNonAssocSemiring Complex
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex
+                            (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                              (@NonUnitalCommCStarAlgebra.toNonUnitalNormedCommRing Complex
+                                (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex))))))
+                      Complex.instStarRing)))
+                M))
+            ρ)
+          (@Eq Real
+            (@ReflectedEntropy.EntropyContinuity.vonNeumannEntropy (Prod A (Fin m))
+              (@instFintypeProd A (Fin m) inst (Fin.fintype m))
+              (fun a b =>
+                @instDecidableEqProd A (Fin m) (fun a b => Classical.propDecidable (@Eq A a b)) (instDecidableEqFin m) a
+                  b)
+              (@EntanglementOfPurification.Schmidt.aaMarginal A B (Fin m) (Fin n) inst_1 (Fin.fintype n) M))
+            s))
+'EntanglementOfPurification.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EntanglementOfPurification.EP.{u, v} : {A : Type u} →
+  {B : Type v} → [inst : Fintype A] → [inst : Fintype B] → Matrix (Prod A B) (Prod A B) Complex → Real :=
+fun {A} {B} [inst : Fintype A] [inst_1 : Fintype B] ρ =>
+  @InfSet.sInf Real Real.instInfSet (@EntanglementOfPurification.achievable A B inst inst_1 ρ)
+'EntanglementOfPurification.EP' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Schmidt.purification_entropy.{u_1, u_2, u_3, u_4} {A : Type u_1} {B : Type u_2}
+  {A' : Type u_3} {B' : Type u_4} [Fintype A] [Fintype B] [Fintype A'] [Fintype B'] {M : Matrix (A × B) (A' × B') ℂ}
+  [DecidableEq A] [DecidableEq A'] [DecidableEq B] [DecidableEq B'] {P H R : Matrix (A × B) (A × B) ℂ} {μ ε h : ℝ}
+  (hn : ReflectedEntropy.ReflectedState.frobeniusSq M = 1) (hp : EntanglementOfPurification.AncillarySupport.OrthProj P)
+  (hs : P * (M * M.conjTranspose) * P = M * M.conjTranspose) (hμ : 0 ≤ μ)
+  (hr : (μ • 1 - M * M.conjTranspose).PosSemidef) (he : P = H + R) (herr : ‖R‖ ≤ ε)
+  (hh : ‖ReflectedEntropy.Realignment.realign H‖ ≤ h) (k : ℕ) :
+  (1 -
+        ↑(EntanglementOfPurification.Overlap.L (Fintype.card A * k)) *
+            ↑(EntanglementOfPurification.Overlap.L (Fintype.card B * k)) *
+          (ε + 9 * ↑k * h * √μ)) *
+      Real.log (↑k + 1) ≤
+    ReflectedEntropy.EntropyContinuity.vonNeumannEntropy (EntanglementOfPurification.Schmidt.aaMarginal M)
+'EntanglementOfPurification.Schmidt.purification_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Lemma4.original_wedge_suppression.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V]
+  [Fintype E] (a : E → V × V) (b : V → Option Bool) (W : V → Bool) (w : E → ℝ) (g : ℝ) (hw : ∀ (e : E), 0 < w e)
+  (hW : ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible b W) (hg : 0 < g)
+  (hgap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible b T →
+        T ≠ W → ReflectedEntropy.Triway.cutCost a w W + g ≤ ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (δ : ℝ) (hδ : δ < g) :
+  Filter.Tendsto
+    (fun i =>
+      EntanglementOfPurification.Lemma4.originalErrorProb a (dim i) b W (D i ^ ReflectedEntropy.Triway.cutCost a w W)
+        (↑(EntanglementOfPurification.Lemma4.N (ReflectedEntropy.CutGramCutGraph.halfBoundary a W b)) * D i ^ (-δ)))
+    l (nhds 0)
+'EntanglementOfPurification.Lemma4.original_wedge_suppression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EntanglementOfPurification.Lemma4.wedge_candidate.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (d : E → ℕ) (A B C U : Finset V)
+  (hw :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (hd : ∀ (e : E), 0 < d e) (x : EntanglementOfPurification.Lemma4.Sample a d) :
+  let e := EntanglementOfPurification.Lemma4.candidateRows a d A B C U hw;
+  ReflectedEntropy.Realignment.realign
+      ((EntanglementOfPurification.Lemma4.wedgeQcen a d (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+            (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)
+            (ReflectedEntropy.CutGramBoundaryCoordinates.halfTensors a d
+              (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) x)).submatrix
+        ⇑e ⇑e) =
+    ReflectedEntropy.CenteredNetworkDualMoment.normalizedCoefficient a d
+      (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C) (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)
+      (ReflectedEntropy.GraphBoundarySewing.terminalRegion (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C) A B)
+      x
+'EntanglementOfPurification.Lemma4.wedge_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Lemma4.dominantH_suppression.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V]
+  [Fintype E] (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (hw : ∀ (e : E), 0 ≤ w e) (hab : Disjoint A B) (habc : Disjoint (A ∪ B) C) (ha : A.Nonempty) (hb : B.Nonempty)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (ζ : ℝ) (hζ : 0 < ζ) :
+  Filter.Tendsto
+    (fun i =>
+      (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+            (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+        {x |
+          √(D i ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)) *
+              D i ^
+                (-ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) +
+                  ζ) <
+            ‖ReflectedEntropy.Realignment.realign
+                (EntanglementOfPurification.Lemma4.dominantH a (dim i) A B C U hu
+                  (D i ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+                  x)‖})
+    l (nhds 0)
+'EntanglementOfPurification.Lemma4.dominantH_suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Lemma4.support_decomposition.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (d : E → ℕ) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (x : EntanglementOfPurification.Lemma4.Sample a d) (D : ℝ) (hD : 0 < D) (hd : ∀ (e : E), ↑(d e) = D ^ w e) (t : ℝ)
+  (ht : 0 ≤ t) (hlt : t < 1)
+  (hi :
+    ReflectedEntropy.CutGramNormInstances.gramError
+        (ReflectedEntropy.CutGramEffectiveNetwork.halfMap a d (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) x) ≤
+      t)
+  (ho :
+    ReflectedEntropy.CutGramNormInstances.gramError
+        (ReflectedEntropy.CutGramEffectiveNetwork.halfMap a d (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.CutGramComplement.complement (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)) x) ≤
+      t) :
+  let P :=
+    EntanglementOfPurification.SupportProjector.imageProj
+      (EntanglementOfPurification.Lemma4.insideMap a d A B C U hu x);
+  let R :=
+    P -
+      EntanglementOfPurification.Lemma4.dominantH a d A B C U hu
+        (D ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)) x;
+  let μ :=
+    (1 + t) ^ 2 /
+      (D ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) * (1 - t) ^ 2);
+  EntanglementOfPurification.AncillarySupport.OrthProj P ∧
+    P.rank =
+        Fintype.card
+          (ReflectedEntropy.CutGramEffectiveNetwork.HalfInput a d
+            (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+            (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)) ∧
+      (EntanglementOfPurification.Lemma4.fullAB a d A B C x).PosSemidef ∧
+        (EntanglementOfPurification.Lemma4.fullAB a d A B C x).trace = 1 ∧
+          LinearMap.range (EntanglementOfPurification.Lemma4.fullAB a d A B C x).mulVecLin =
+              LinearMap.range P.mulVecLin ∧
+            P * EntanglementOfPurification.Lemma4.fullAB a d A B C x * P =
+                EntanglementOfPurification.Lemma4.fullAB a d A B C x ∧
+              P =
+                  EntanglementOfPurification.Lemma4.dominantH a d A B C U hu
+                      (D ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+                      x +
+                    R ∧
+                ‖R‖ ≤
+                    t +
+                      ‖D ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) •
+                          (EntanglementOfPurification.Lemma4.groupedQ a d A B C U hu x -
+                            EntanglementOfPurification.Lemma4.groupedCentered a d A B C U hu x)‖ ∧
+                  0 ≤ μ ∧
+                    (μ • 1 - EntanglementOfPurification.Lemma4.fullAB a d A B C x).PosSemidef ∧
+                      D ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) *
+                          ‖EntanglementOfPurification.Lemma4.fullAB a d A B C x‖ ≤
+                        (1 + t) ^ 2 / (1 - t) ^ 2
+'EntanglementOfPurification.Lemma4.support_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Lower.uniform_lower.{u_1, u_2, u_3, u_4, u_5} {V : Type u_1} {E : Type u_2} [Fintype V]
+  [Fintype E] (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (ha : A.Nonempty) (hb : B.Nonempty) (η : ℝ) (hη : 0 < η) :
+  ∃ G,
+    (∀ (i : I), MeasurableSet (G i)) ∧
+      Filter.Tendsto
+          (fun i =>
+            (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+                  (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+              (G i))
+          l (nhds 1) ∧
+        ∀ (i : I),
+          ∀ x ∈ G i,
+            EntanglementOfPurification.Lower.certifies (EntanglementOfPurification.Lemma4.fullAB a (dim i) A B C x)
+              ((ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                    (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) -
+                  η) *
+                Real.log (D i))
+'EntanglementOfPurification.Lower.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Geometric.geometric_rank.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (d : E → ℕ) (Z : V → Bool) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (x : EntanglementOfPurification.Lemma4.Sample a d) (hab : Disjoint A B) (habc : Disjoint (A ∪ B) C)
+  (hp :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.internalBoundary A B) Z)
+  (hd : ∀ (e : E), 0 < d e) :
+  (EntanglementOfPurification.Schmidt.cutMatrix
+        (EntanglementOfPurification.Geometric.wedgeState a d Z A B C U hu x)).rank ≤
+    ∏ e ∈ ReflectedEntropy.CenteredNetworkGraphRank.seam a (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) Z, d e
+'EntanglementOfPurification.Geometric.geometric_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Geometric.geometric_entropy.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (d : E → ℕ) (Z : V → Bool) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (x : EntanglementOfPurification.Lemma4.Sample a d) (hab : Disjoint A B) (habc : Disjoint (A ∪ B) C)
+  (hp :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.internalBoundary A B) Z)
+  (D : ℝ) (hD : 0 < D) (hd : ∀ (e : E), ↑(d e) = D ^ w e)
+  (hz :
+    ReflectedEntropy.RegionRestriction.internalCutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) Z =
+      ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+        (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (hm : EntanglementOfPurification.Geometric.wedgeState a d Z A B C U hu x ≠ 0) :
+  ReflectedEntropy.ReflectedState.frobeniusSq
+        (ReflectedEntropy.GramTraceDistance.normalizedCoefficient
+          (EntanglementOfPurification.Geometric.wedgeState a d Z A B C U hu x)) =
+      1 ∧
+    ReflectedEntropy.EntropyContinuity.vonNeumannEntropy
+        (EntanglementOfPurification.Schmidt.aaMarginal
+          (ReflectedEntropy.GramTraceDistance.normalizedCoefficient
+            (EntanglementOfPurification.Geometric.wedgeState a d Z A B C U hu x))) ≤
+      ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+          (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) *
+        Real.log D
+'EntanglementOfPurification.Geometric.geometric_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Upper.exact_purification.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (d : E → ℕ) (w : E → ℝ) (Z : V → Bool) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (x : EntanglementOfPurification.Lemma4.Sample a d) (D : ℝ) (hD : 0 < D) (hd : ∀ (e : E), ↑(d e) = D ^ w e) (t : ℝ)
+  (ht : 0 ≤ t) (hlt : t < 1)
+  (hi :
+    ReflectedEntropy.CutGramNormInstances.gramError
+        (ReflectedEntropy.CutGramEffectiveNetwork.halfMap a d (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) x) ≤
+      t)
+  (ho :
+    ReflectedEntropy.CutGramNormInstances.gramError
+        (ReflectedEntropy.CutGramEffectiveNetwork.halfMap a d (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.CutGramComplement.complement (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)) x) ≤
+      t) :
+  ReflectedEntropy.ReflectedState.frobeniusSq (EntanglementOfPurification.Upper.psi a d Z A B C U hu x) = 1 ∧
+    EntanglementOfPurification.Upper.psi a d Z A B C U hu x *
+          (EntanglementOfPurification.Upper.psi a d Z A B C U hu x).conjTranspose =
+        EntanglementOfPurification.Lemma4.fullAB a d A B C x ∧
+      ReflectedEntropy.SchattenInequalities.frobeniusNorm
+          (EntanglementOfPurification.Upper.psi a d Z A B C U hu x -
+            ReflectedEntropy.GramTraceDistance.normalizedCoefficient
+              (EntanglementOfPurification.Geometric.wedgeState a d Z A B C U hu x)) ≤
+        2 * t
+'EntanglementOfPurification.Upper.exact_purification' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.Upper.uniform_upper.{v, u_1, u_2} {V : Type u_1} {E : Type v} [Fintype V] [Fintype E]
+  (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_2} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (η : ℝ) (hη : 0 < η) :
+  ∃ G,
+    (∀ (i : I), MeasurableSet (G i)) ∧
+      Filter.Tendsto
+          (fun i =>
+            (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+                  (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+              (G i))
+          l (nhds 1) ∧
+        ∀ (i : I),
+          ∀ x ∈ G i,
+            EntanglementOfPurification.Upper.attainable (EntanglementOfPurification.Lemma4.fullAB a (dim i) A B C x)
+              ((ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                    (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) +
+                  η) *
+                Real.log (D i))
+'EntanglementOfPurification.Upper.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.EP_two_sided.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (ha : A.Nonempty) (hb : B.Nonempty) (η : ℝ) (hη : 0 < η) :
+  ∃ G,
+    (∀ (i : I), MeasurableSet (G i)) ∧
+      Filter.Tendsto
+          (fun i =>
+            (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+                  (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+              (G i))
+          l (nhds 1) ∧
+        ∀ (i : I),
+          ∀ x ∈ G i,
+            let ρ := EntanglementOfPurification.Lemma4.fullAB a (dim i) A B C x;
+            ρ.PosSemidef ∧
+              ρ.trace = 1 ∧
+                (ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                          (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) -
+                        η) *
+                      Real.log (D i) ≤
+                    EntanglementOfPurification.EP ρ ∧
+                  EntanglementOfPurification.EP ρ ≤
+                      (ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                            (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) +
+                          η) *
+                        Real.log (D i) ∧
+                    |EntanglementOfPurification.EP ρ / Real.log (D i) -
+                          ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                            (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)| ≤
+                      η
+'EntanglementOfPurification.EP_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfPurification.EP_eq_EW.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (ha : A.Nonempty) (hb : B.Nonempty) (η : ℝ) (hη : 0 < η) :
+  ∃ G,
+    (∀ (i : I), MeasurableSet (G i)) ∧
+      Filter.Tendsto
+          (fun i =>
+            (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+                  (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+              (G i))
+          l (nhds 1) ∧
+        ∀ (i : I),
+          ∀ x ∈ G i,
+            let ρ := EntanglementOfPurification.Lemma4.fullAB a (dim i) A B C x;
+            ρ.PosSemidef ∧
+              ρ.trace = 1 ∧
+                |EntanglementOfPurification.EP ρ / Real.log (D i) -
+                      ReflectedEntropy.NetworkFiniteOptimization.internalMinimum a w A B
+                        (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)| ≤
+                  η
+'EntanglementOfPurification.EP_eq_EW' depends on axioms: [propext, Classical.choice, Quot.sound]

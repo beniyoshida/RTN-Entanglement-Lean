@@ -1,0 +1,194 @@
+import ReflectedEntropy
+import Lean.Util.CollectAxioms
+
+#print axioms ReflectedEntropy.NetworkTriwayEnvelope.ordinary_network_entropy_limit_triway
+#print axioms ReflectedEntropy.OrdinaryNetworkEntropy.ordinary_network_entropy_limit
+#print axioms ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit
+
+#print axioms ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit
+
+#print axioms ReflectedEntropy.CandidateNetworkEntropy.candidate_network_entropy_limit
+#print axioms ReflectedEntropy.CandidateChannelOrthogonality.candidate_crossGram_expectation_zero
+#print axioms ReflectedEntropy.CandidateEffectiveDescription.mixture_trace_distance
+#print axioms ReflectedEntropy.CandidateEffectiveDescription.mean_blocks_error
+#print axioms ReflectedEntropy.CandidateEffectiveDescription.geometric_sector_moment
+#print axioms ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum_entropy
+
+#print axioms ReflectedEntropy.CandidateNetworkMixture.candidate_network_mixture_rate
+
+#print axioms ReflectedEntropy.WedgeMinimum.exists_inner_minimizer
+#print axioms ReflectedEntropy.WedgeFlatness.inside_flat
+#print axioms ReflectedEntropy.WedgeOverlap.uniform_weight
+#print axioms ReflectedEntropy.WedgeRank.gram_rank
+#print axioms ReflectedEntropy.WedgeOverlap.geometric_moment_lower
+#print axioms ReflectedEntropy.WedgeTight.physical_lower
+#print axioms ReflectedEntropy.WedgeTight.network_tight_triway
+#print axioms ReflectedEntropy.WedgeTight.network_tight_vonNeumann
+#print axioms ReflectedEntropy.WedgeEndpoint.joint_network_limit
+#print axioms ReflectedEntropy.WedgeTight.joint_network_tight
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let finals := #[`ReflectedEntropy.NetworkTriwayEnvelope.ordinary_network_entropy_limit_triway,
+    `ReflectedEntropy.OrdinaryNetworkEntropy.ordinary_network_entropy_limit,
+    `ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit,
+    `ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit,
+    `ReflectedEntropy.CandidateNetworkEntropy.candidate_network_entropy_limit,
+    `ReflectedEntropy.CandidateChannelOrthogonality.candidate_crossGram_expectation_zero,
+    `ReflectedEntropy.CandidateEffectiveDescription.mixture_trace_distance,
+    `ReflectedEntropy.CandidateEffectiveDescription.mean_blocks_error,
+    `ReflectedEntropy.CandidateEffectiveDescription.geometric_sector_moment,
+    `ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum_entropy,
+    `ReflectedEntropy.CandidateNetworkMixture.candidate_network_mixture_rate,
+    `ReflectedEntropy.WedgeMinimum.exists_inner_minimizer,
+    `ReflectedEntropy.WedgeFlatness.inside_flat,
+    `ReflectedEntropy.WedgeOverlap.uniform_weight,
+    `ReflectedEntropy.WedgeRank.gram_rank,
+    `ReflectedEntropy.WedgeOverlap.geometric_moment_lower,
+    `ReflectedEntropy.WedgeTight.physical_lower,
+    `ReflectedEntropy.WedgeTight.network_tight_triway,
+    `ReflectedEntropy.WedgeTight.network_tight_vonNeumann,
+    `ReflectedEntropy.WedgeEndpoint.joint_network_limit,
+    `ReflectedEntropy.WedgeTight.joint_network_tight]
+  let mut all := ""
+  for theoremName in finals do
+    let (_, audit) := ((Lean.CollectAxioms.collect theoremName).run env).run {}
+    let mut projectNames : Array Name := #[]
+    let mut projectModules : NameSet := {}
+    let mut projectTheorems := 0
+    for name in audit.visited.toList do
+      if (`ReflectedEntropy).isPrefixOf name then
+        projectNames := projectNames.push name
+        if let some ci := env.checked.get.find? name then
+          if ci.isTheorem then projectTheorems := projectTheorems + 1
+        if let some modIdx := env.getModuleIdxFor? name then
+          projectModules := projectModules.insert env.header.moduleNames[modIdx.toNat]!
+    if theoremName == `ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit then
+      let forbidden := #[
+        `ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit,
+        `ReflectedEntropy.OrdinaryNetworkVonNeumann.physical_limits_of_fourth_moment,
+        `ReflectedEntropy.OrdinaryNetworkEntropy,
+        `ReflectedEntropy.NetworkTriwayEnvelope,
+        `ReflectedEntropy.CutGramGroupedEffective.exists_groupedFactor_flat_tail,
+        `ReflectedEntropy.CutGramMoment.normalizedComponent_even_moment_le,
+        `ReflectedEntropy.CutGramMoment.component_integral_le_of_energy,
+        `ReflectedEntropy.CutGramMoment.normalizedComponent_integral_le_of_energy,
+        `ReflectedEntropy.CutGramMoment.exists_uniform_normalized_even_moment_bound,
+        `ReflectedEntropy.CutGramTail,
+        `ReflectedEntropy.CutGramOperatorTail,
+        `ReflectedEntropy.CutGramRightTail,
+        `ReflectedEntropy.CutGramSumTail.componentSum_operator_tail,
+        `ReflectedEntropy.CutGramFlatness.exists_half_rightGram_operator_tail,
+        `ReflectedEntropy.CutGramRawFlatness.exists_half_raw_operator_tail,
+        `ReflectedEntropy.CutGramFlatnessLimit,
+        `ReflectedEntropy.CutGramEffectiveTail,
+        `ReflectedEntropy.EffectiveCutFlatness,
+        `ReflectedEntropy.GramSupportFlatness,
+        `ReflectedEntropy.PhysicalTaylorMoment.taylorComponent,
+        `ReflectedEntropy.PhysicalTaylorMoment.taylorMomentConstant,
+        `ReflectedEntropy.PhysicalTaylorMoment.taylor_integer_moment_upper,
+        `ReflectedEntropy.PhysicalTaylorPrimary,
+        `ReflectedEntropy.PhysicalTaylorInterpolation,
+        `ReflectedEntropy.PhysicalTaylorPolynomial,
+        `ReflectedEntropy.PurificationTaylor,
+        `ReflectedEntropy.PurificationLinearComparison,
+        `ReflectedEntropy.PurificationFamilyApprox.normalized_error_uniform,
+        `ReflectedEntropy.PurificationFamilyApprox.normalized_error_power_tight,
+        `ReflectedEntropy.PurificationFamilyApprox.normalization_uniform,
+        `ReflectedEntropy.PurificationFamilyApprox.normalization_tendsto_probability,
+        `ReflectedEntropy.PurificationFamilyApprox.realigned_schatten_error_le,
+        `ReflectedEntropy.PurificationFamilyApprox.realigned_schatten_error_power_tight,
+        `ReflectedEntropy.MatrixPurificationApprox.purification_polynomial_error,
+        `ReflectedEntropy.MatrixPurificationApprox.purification_polynomial_error_of_scalar_bound,
+        `ReflectedEntropy.GaussianEffectivePurificationEntropy,
+        `ReflectedEntropy.GaussianPurificationEntropy,
+        `ReflectedEntropy.NetworkVonNeumannEffective,
+        `ReflectedEntropy.SchattenEnsembleInterpolation.singularMoment_interpolation,
+        `ReflectedEntropy.SchattenEnsembleInterpolation.lintegral_singularMoment_interpolation,
+        `ReflectedEntropy.SchattenEnsembleInterpolation.integral_singularMoment_interpolation,
+        `ReflectedEntropy.SchattenEnsembleInterpolation.polynomial_integral_singularMoment_interpolation,
+        `ReflectedEntropy.NetworkPolynomialSmallBall,
+        `ReflectedEntropy.NetworkPolynomialRectangularSmallBall,
+        `ReflectedEntropy.GaussianPolynomialMeanSmallBall.uniformMeanSmallBall_of_uniformSmallBall,
+        `ReflectedEntropy.GaussianPolynomialMeanSmallBall.varying_dimension_mean_sublevel_tendsto_zero,
+        `ReflectedEntropy.GaussianPolynomialSmallBall,
+        `ReflectedEntropy.GaussianPolynomialTopSmallBall]
+      for declarationName in audit.visited.toList do
+        for forbiddenRoot in forbidden do
+          if forbiddenRoot.isPrefixOf declarationName then
+            throwError "Canonical proof uses excluded general-index dependency {declarationName}"
+      logInfo "Canonical proof independence audit passed: no general-index endpoint, high-Gram flatness, Taylor moment/interpolation, or dimension-uniform Gaussian small-ball dependency."
+    if theoremName == `ReflectedEntropy.WedgeTight.network_tight_triway then
+      let required := #[
+        `ReflectedEntropy.WedgeOverlap.geometric_moment_lower,
+        `ReflectedEntropy.WedgeTight.physical_lower,
+        `ReflectedEntropy.WedgeRank.gram_rank,
+        `ReflectedEntropy.WedgeOverlap.uniform_weight,
+        `ReflectedEntropy.WedgeFlatness.inside_flat,
+        `ReflectedEntropy.WedgeMinimum.exists_inner_minimizer]
+      for needed in required do
+        unless projectNames.contains needed do
+          throwError "Missing step of geometric proof {needed}"
+      let forbidden := #[
+        `ReflectedEntropy.GaussianPolynomialSmallBall,
+        `ReflectedEntropy.GaussianPolynomialTopSmallBall,
+        `ReflectedEntropy.GaussianPolynomialMeanSmallBall,
+        `ReflectedEntropy.NetworkReplicaMomentInputs.common_polynomial_pairing_mean_lower]
+      for dep in audit.visited.toList do
+        for root in forbidden do
+          if root.isPrefixOf dep then
+            throwError "Unexpected reliance on the earlier scalar test: {dep}"
+      logInfo "Geometric proof audit passed. Both the open-cut estimate and the polynomial estimate occur, with no centered scalar test or uniform small-ball bound."
+    logInfo m!"AUDIT {theoremName}: {audit.visited.toList.length} total declarations; {projectNames.size} project declarations; {projectTheorems} project theorems; {projectModules.toList.length} project modules; axioms {audit.axioms}."
+    all := all ++ s!"THEOREM {theoremName}\nTOTAL {audit.visited.toList.length}\nPROJECT_DECLARATIONS {projectNames.size}\nPROJECT_THEOREMS {projectTheorems}\nPROJECT_MODULES {projectModules.toList.length}\nAXIOMS {audit.axioms}\nMODULES\n" ++ String.intercalate "\n" (projectModules.toList.map Name.toString) ++ "\nDECLARATIONS\n" ++ String.intercalate "\n" (projectNames.toList.map Name.toString) ++ "\n\n"
+    for axiomName in audit.axioms do
+      unless axiomName == `propext || axiomName == `Classical.choice || axiomName == `Quot.sound do
+        throwError "Unexpected axiom {axiomName} in {theoremName}"
+  let path ← liftIO <| IO.getEnv "REFLECTED_ENTROPY_AUDIT_OUTPUT"
+  liftIO <| IO.FS.writeFile (path.getD "reflected_dependency_audit.txt") all
+
+set_option pp.universes false in
+#check ReflectedEntropy.NetworkTriwayEnvelope.ordinary_network_entropy_limit_triway
+set_option pp.universes false in
+#check ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit
+
+set_option pp.universes false in
+#check ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit
+
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateNetworkEntropy.candidate_network_entropy_limit
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateChannelOrthogonality.candidate_crossGram_expectation_zero
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateEffectiveDescription.mixture_trace_distance
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateEffectiveDescription.mean_blocks_error
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateEffectiveDescription.geometric_sector_moment
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum_entropy
+
+set_option pp.universes false in
+#check ReflectedEntropy.CandidateNetworkMixture.candidate_network_mixture_rate
+
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeMinimum.exists_inner_minimizer
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeFlatness.inside_flat
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeOverlap.uniform_weight
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeRank.gram_rank
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeOverlap.geometric_moment_lower
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeTight.physical_lower
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeTight.network_tight_triway
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeTight.network_tight_vonNeumann
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeEndpoint.joint_network_limit
+set_option pp.universes false in
+#check ReflectedEntropy.WedgeTight.joint_network_tight

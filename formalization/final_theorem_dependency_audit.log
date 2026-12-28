@@ -1,0 +1,697 @@
+'ReflectedEntropy.NetworkTriwayEnvelope.ordinary_network_entropy_limit_triway' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.OrdinaryNetworkEntropy.ordinary_network_entropy_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateNetworkEntropy.candidate_network_entropy_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateChannelOrthogonality.candidate_crossGram_expectation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateEffectiveDescription.mixture_trace_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateEffectiveDescription.mean_blocks_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateEffectiveDescription.geometric_sector_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.CandidateNetworkMixture.candidate_network_mixture_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReflectedEntropy.WedgeMinimum.exists_inner_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeFlatness.inside_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeOverlap.uniform_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeRank.gram_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeOverlap.geometric_moment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeTight.physical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeTight.network_tight_triway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeTight.network_tight_vonNeumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeEndpoint.joint_network_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedEntropy.WedgeTight.joint_network_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT ReflectedEntropy.NetworkTriwayEnvelope.ordinary_network_entropy_limit_triway: 56392 total declarations; 2630 project declarations; 2019 project theorems; 212 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.OrdinaryNetworkEntropy.ordinary_network_entropy_limit: 56365 total declarations; 2603 project declarations; 2003 project theorems; 210 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit: 54965 total declarations; 1990 project declarations; 1523 project theorems; 178 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+Canonical proof independence audit passed: no general-index endpoint, high-Gram flatness, Taylor moment/interpolation, or dimension-uniform Gaussian small-ball dependency.
+AUDIT ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit: 54681 total declarations; 1843 project declarations; 1389 project theorems; 166 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateNetworkEntropy.candidate_network_entropy_limit: 54655 total declarations; 1495 project declarations; 1116 project theorems; 123 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateChannelOrthogonality.candidate_crossGram_expectation_zero: 44657 total declarations; 207 project declarations; 138 project theorems; 25 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateEffectiveDescription.mixture_trace_distance: 31479 total declarations; 48 project declarations; 40 project theorems; 5 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateEffectiveDescription.mean_blocks_error: 21306 total declarations; 6 project declarations; 3 project theorems; 2 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateEffectiveDescription.geometric_sector_moment: 14007 total declarations; 5 project declarations; 3 project theorems; 2 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum_entropy: 13399 total declarations; 2 project declarations; 1 project theorems; 1 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.CandidateNetworkMixture.candidate_network_mixture_rate: 52978 total declarations; 1055 project declarations; 777 project theorems; 102 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeMinimum.exists_inner_minimizer: 10779 total declarations; 43 project declarations; 26 project theorems; 8 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeFlatness.inside_flat: 52124 total declarations; 594 project declarations; 429 project theorems; 55 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeOverlap.uniform_weight: 32096 total declarations; 27 project declarations; 22 project theorems; 8 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeRank.gram_rank: 19971 total declarations; 300 project declarations; 182 project theorems; 37 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeOverlap.geometric_moment_lower: 53094 total declarations; 1172 project declarations; 871 project theorems; 121 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeTight.physical_lower: 54366 total declarations; 1743 project declarations; 1313 project theorems; 163 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+Geometric proof audit passed. Both the open-cut estimate and the polynomial estimate occur, with no centered scalar test or uniform small-ball bound.
+AUDIT ReflectedEntropy.WedgeTight.network_tight_triway: 54923 total declarations; 2009 project declarations; 1510 project theorems; 189 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeTight.network_tight_vonNeumann: 55317 total declarations; 2285 project declarations; 1742 project theorems; 219 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeEndpoint.joint_network_limit: 56692 total declarations; 2867 project declarations; 2233 project theorems; 242 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+AUDIT ReflectedEntropy.WedgeTight.joint_network_tight: 55321 total declarations; 2289 project declarations; 1746 project theorems; 220 project modules; axioms [propext,
+ Quot.sound,
+ Classical.choice].
+ReflectedEntropy.NetworkTriwayEnvelope.ordinary_network_entropy_limit_triway.{u_1, u_2, u_3} {V : Type u_1}
+  {E : Type u_2} {I : Type u_3} [Fintype V] [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V)
+  (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty)
+  (base : V → Bool) (m n : ℝ) (hm : 0 < m) (hn : 1 < n) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m n)
+      ((ReflectedEntropy.NetworkTriwayEnvelope.triwayMinimum ends w A B C n -
+          n * ReflectedEntropy.Triway.cutCost ends w base) /
+        (n - 1)) ∧
+    ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.haarEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m n)
+      ((ReflectedEntropy.NetworkTriwayEnvelope.triwayMinimum ends w A B C n -
+          n * ReflectedEntropy.Triway.cutCost ends w base) /
+        (n - 1))
+ReflectedEntropy.OrdinaryNetworkVonNeumann.ordinary_network_vonNeumann_limit.{u_1, u_2, u_3} {V : Type u_1}
+  {E : Type u_2} {I : Type u_3} [Fintype V] [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V)
+  (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty)
+  (base : V → Bool) (m : ℝ) (hm : 0 < m) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkVonNeumannHaar.gaussianVonNeumann ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m)
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base) ∧
+    ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkVonNeumannHaar.haarVonNeumann ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m)
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base)
+ReflectedEntropy.CanonicalNetworkVonNeumann.canonical_network_vonNeumann_limit.{u_1, u_2, u_3} {V : Type u_1}
+  {E : Type u_2} [Fintype V] [Fintype E] {I : Type u_3} (ends : E → V × V) (w : E → ℝ) (A B C : Finset V)
+  (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty)
+  (base : V → Bool) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkVonNeumannHaar.gaussianVonNeumann ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          1)
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base) ∧
+    ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkVonNeumannHaar.haarVonNeumann ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          1)
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base)
+ReflectedEntropy.CandidateNetworkEntropy.candidate_network_entropy_limit.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2}
+  [Fintype V] [Fintype E] {I : Type u_3} (ends : E → V × V) (w : E → ℝ) (A B C U : Finset V) (hw : ∀ (e : E), 0 ≤ w e)
+  (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hAU : A ⊆ U) (hBU : B ⊆ U)
+  (hCU : Disjoint C U) (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop)
+  (dim : I → E → ℕ) (hdim : ∀ (i : I) (e : E), ↑(dim i e) = χ i ^ w e) (n : ℝ) (hn : 0 < n) :
+  ReflectedEntropy.NetworkEntropyLimit.ProbabilityAndMeanLimit
+    (fun i =>
+      ReflectedEntropy.GaussianMoments.productGaussian
+        (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (dim i))))
+    l χ
+    (fun i y =>
+      ReflectedEntropy.CandidateRenyiBounds.entropy
+        (ReflectedEntropy.CandidateNetworkEntropy.coefficient ends (dim i) A B C U y) n)
+    (2 *
+      ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B
+        (ReflectedEntropy.NetworkComponentGeometry.setRegion U))
+ReflectedEntropy.CandidateChannelOrthogonality.candidate_crossGram_expectation_zero.{u_1, u_2} {V : Type u_1}
+  {E : Type u_2} [Fintype V] [Fintype E] (ends : E → V × V) (dim : E → ℕ) (active U W : V → Bool)
+  (region : ReflectedEntropy.NetworkReplicaGraph.Terminal active → ReflectedEntropy.Triway.Region) (v : V)
+  (hv : active v = true) (hUW : U v ≠ W v)
+  (a c :
+    (ReflectedEntropy.ThreeBoundarySewing.AIndex region fun v =>
+        ReflectedEntropy.TensorContractions.LocalIndex ends dim ↑v) ×
+      ReflectedEntropy.ThreeBoundarySewing.AIndex region fun v =>
+        ReflectedEntropy.TensorContractions.LocalIndex ends dim ↑v) :
+  ∫ (x : (v : V) → ReflectedEntropy.TensorContractions.LocalIndex ends dim v → Bool → ℝ),
+      (ReflectedEntropy.CenteredNetworkDualMoment.normalizedCoefficient ends dim active U region x *
+          (ReflectedEntropy.CenteredNetworkDualMoment.normalizedCoefficient ends dim active W region x).conjTranspose)
+        a
+        c ∂ReflectedEntropy.TensorNetworkWick.tensorEnsemble (ReflectedEntropy.TensorContractions.LocalIndex ends dim) =
+    0
+ReflectedEntropy.CandidateEffectiveDescription.mixture_trace_distance.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2}
+  {K : Type u_3} [Fintype A] [Fintype B] [Fintype K] (D : K → Matrix A B ℂ) (w : K) (F : Matrix A B ℂ)
+  (hD : ReflectedEntropy.CandidateEffectiveDescription.blocks D ≠ 0) (hF : F ≠ 0) :
+  ReflectedEntropy.EntropyContinuity.hermitianTraceNorm
+      (ReflectedEntropy.ReflectedState.marginal (ReflectedEntropy.CandidateEffectiveDescription.blocks D) -
+        ReflectedEntropy.ReflectedState.marginal F) ≤
+    4 *
+        √(ReflectedEntropy.ReflectedState.frobeniusSq (D w - F) +
+            ∑ u ∈ Finset.univ.erase w, ReflectedEntropy.ReflectedState.frobeniusSq (D u)) /
+      ReflectedEntropy.SchattenInequalities.frobeniusNorm F
+ReflectedEntropy.CandidateEffectiveDescription.mean_blocks_error.{u_1, u_2, u_3, u_4} {A : Type u_1} {B : Type u_2}
+  {K : Type u_3} [Fintype A] [Fintype B] [Fintype K] {Ω : Type u_4} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  (D : K → Ω → Matrix A B ℂ) (w : K) (F : Ω → Matrix A B ℂ)
+  (hD : ∀ (u : K), MeasureTheory.Integrable (fun x => ReflectedEntropy.ReflectedState.frobeniusSq (D u x)) μ)
+  (hF : MeasureTheory.Integrable (fun x => ReflectedEntropy.ReflectedState.frobeniusSq (D w x - F x)) μ) (δ : ℝ)
+  (hcomp : ∫ (x : Ω), ReflectedEntropy.ReflectedState.frobeniusSq (D w x - F x) ∂μ ≤ 4 * δ)
+  (hweight : ∑ u ∈ Finset.univ.erase w, ∫ (x : Ω), ReflectedEntropy.ReflectedState.frobeniusSq (D u x) ∂μ ≤ δ) :
+  ∫ (x : Ω),
+      ReflectedEntropy.ReflectedState.frobeniusSq
+        ((ReflectedEntropy.CandidateEffectiveDescription.blocks fun u => D u x) -
+          ReflectedEntropy.CandidateEffectiveDescription.embed w (F x)) ∂μ ≤
+    5 * δ
+ReflectedEntropy.CandidateEffectiveDescription.geometric_sector_moment.{u_3} {K : Type u_3} [Fintype K] (d : K → ℕ)
+  (gap a : K → ℝ) (χ Z n : ℝ) (hχ : 0 < χ) (hZ : 0 < Z) (hd : ∀ (u : K), ↑(d u) = χ ^ (2 * a u))
+  (hdpos : ∀ (u : K), 0 < d u) :
+  ∑ q, ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum d (fun u => χ ^ (-gap u) / Z) q ^ n =
+    (∑ u, χ ^ (-ReflectedEntropy.replicaCost n (gap u) (a u))) / Z ^ n
+ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum_entropy.{u_3} {K : Type u_3} [Fintype K] (d : K → ℕ)
+  (p : K → ℝ) (hd : ∀ (u : K), 0 < d u) (hp : ∀ (u : K), 0 < p u) :
+  ∑ q,
+      -ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum d p q *
+        Real.log (ReflectedEntropy.CandidateEffectiveDescription.sectorSpectrum d p q) =
+    ∑ u, -p u * Real.log (p u) + ∑ u, p u * Real.log ↑(d u)
+ReflectedEntropy.CandidateNetworkMixture.candidate_network_mixture_rate.{u_3, u_4} {V : Type u_3} {E : Type u_4}
+  [Fintype V] [Fintype E] (ends : E → V × V) (dim : E → ℕ) (boundary : V → Option Bool) (base : V → Bool)
+  (hb : ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible boundary base)
+  (region :
+    ReflectedEntropy.NetworkReplicaGraph.Terminal (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk boundary) →
+      ReflectedEntropy.Triway.Region)
+  (hretain :
+    ReflectedEntropy.NetworkBoundaryReindex.retainRegion region =
+      ReflectedEntropy.NetworkReplicaDualLimit.retain boundary)
+  (w : E → ℝ) (g χ : ℝ) (hg : 0 ≤ g) (hχ : 1 ≤ χ) (hχpos : 0 < χ) (hd : ∀ (e : E), ↑(dim e) = χ ^ w e)
+  (hgap :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible boundary U →
+        U ≠ base → ReflectedEntropy.Triway.cutCost ends w base + g ≤ ReflectedEntropy.Triway.cutCost ends w U) :
+  let N := ↑(Finset.univ.erase (ReflectedEntropy.CenteredNetworkComparison.baseFlags boundary base)).card;
+  ∫ (y : ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends dim) → ℝ),
+      ReflectedEntropy.EntropyContinuity.hermitianTraceNorm
+        (ReflectedEntropy.ReflectedState.marginal
+            (ReflectedEntropy.CandidateEffectiveDescription.blocks fun u =>
+              ReflectedEntropy.CandidateNetworkMixture.channels ends dim boundary region χ
+                (ReflectedEntropy.Triway.cutCost ends w base) u y) -
+          ReflectedEntropy.ReflectedState.marginal
+            (ReflectedEntropy.CanonicalPhysicalObservable.directSqrt ends dim
+              (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk boundary) region
+              y)) ∂ReflectedEntropy.GaussianMoments.productGaussian
+        (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends dim)) ≤
+    (8 * √(3 * N + 2 * N ^ 2) + 16 * N) * χ ^ (-g / 2)
+ReflectedEntropy.WedgeMinimum.exists_inner_minimizer.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (W : V → Bool) (n : ℝ) (hn : 1 < n) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) W)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w W ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w W → U = W) :
+  ∃ U,
+    ReflectedEntropy.DualDiagramAsymptotics.Geometry ends w
+        (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+        (ReflectedEntropy.NetworkComponentGeometry.internalBoundary A B) U W
+        (ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B) n ∧
+      ReflectedEntropy.RegionRestriction.RegionLE U W ∧
+        ReflectedEntropy.WedgeMinimum.InsideGap ends w (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U
+ReflectedEntropy.WedgeFlatness.inside_flat.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  {I : Type u_3} (l : Filter I) (ends : E → V × V) (w : E → ℝ) (bulk side : V → Bool) (hw : ∀ (e : E), 0 ≤ w e)
+  (region : ReflectedEntropy.NetworkReplicaGraph.Terminal bulk → ReflectedEntropy.Triway.Region)
+  (hs :
+    ∀ (t : ReflectedEntropy.NetworkReplicaGraph.Terminal bulk),
+      side ↑t = ReflectedEntropy.NetworkBoundaryReindex.retainRegion region t)
+  (d : I → E → ℕ) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e)
+  [(i : I) → Fintype (ReflectedEntropy.CutGramEffectiveNetwork.HalfInput ends (d i) bulk side)]
+  [(i : I) → DecidableEq (ReflectedEntropy.CutGramEffectiveNetwork.HalfInput ends (d i) bulk side)]
+  [(i : I) → Fintype (ReflectedEntropy.CutGramEffectiveNetwork.HalfOutput ends (d i) bulk side)]
+  (hi :
+    ReflectedEntropy.WedgeMinimum.InsideGap ends w (ReflectedEntropy.CutGramCutGraph.physicalBoundary bulk side) side) :
+  ∃ s,
+    0 < s ∧
+      Filter.Tendsto
+        (fun i =>
+          (ReflectedEntropy.GaussianMoments.productGaussian
+                (ReflectedEntropy.NetworkPolynomial.ScalarIndex
+                  (ReflectedEntropy.TensorContractions.LocalIndex ends (d i)))).real
+            {y |
+              χ i ^ (-s) <
+                ReflectedEntropy.CutGramNormInstances.gramError
+                  (ReflectedEntropy.WedgeFlatness.groupedMap ends (d i) bulk side region hs y)})
+        l (nhds 0)
+ReflectedEntropy.WedgeOverlap.uniform_weight.{u_1, u_2, u_3, u_4} {I : Type u_1} {A : I → Type u_2} {K : I → Type u_3}
+  {L : I → Type u_4} [(i : I) → Fintype (A i)] [(i : I) → Fintype (K i)] [(i : I) → Fintype (L i)]
+  [(i : I) → DecidableEq (A i)] [(i : I) → DecidableEq (K i)] [(i : I) → DecidableEq (L i)] [∀ (i : I), Nonempty (K i)]
+  [∀ (i : I), Nonempty (L i)] (a : ℝ) (ha : 0 < a) (ε : ℝ) (hε : 0 < ε) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (i : I) (T : Matrix (A i) (K i) ℂ) (M : Matrix (A i) (L i) ℂ),
+        ‖T.conjTranspose * T - 1‖ ≤ δ →
+          ‖M.conjTranspose * M - 1‖ ≤ δ →
+            ReflectedEntropy.WedgeOverlap.Supported (T * T.conjTranspose) (M * M.conjTranspose) →
+              let X := cfc (fun x => x ^ a) (T * T.conjTranspose);
+              0 < ReflectedEntropy.ReflectedState.frobeniusSq X ∧
+                0 < ReflectedEntropy.ReflectedState.frobeniusSq (M * M.conjTranspose) ∧
+                  |ReflectedEntropy.WedgeOverlap.weight X (M * M.conjTranspose) /
+                          (↑(Fintype.card (K i)) / ↑(Fintype.card (L i))) -
+                        1| ≤
+                    ε
+ReflectedEntropy.WedgeRank.gram_rank.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (ends : E → V × V)
+  (d : E → ℕ) (bulk U side : V → Bool)
+  (region : ReflectedEntropy.NetworkReplicaGraph.Terminal bulk → ReflectedEntropy.Triway.Region)
+  (hs :
+    ∀ (t : ReflectedEntropy.NetworkReplicaGraph.Terminal bulk),
+      U ↑t = ReflectedEntropy.NetworkBoundaryReindex.retainRegion region t)
+  (y : ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends d) → ℝ)
+  (hd : ∀ (e : E), 0 < d e) (hc : ReflectedEntropy.CenteredNetworkPhysicalRank.TerminalCompatibility bulk U side region)
+  (w : E → ℝ) (χ : ℝ) (hχ : 0 < χ) (hflat : ∀ (e : E), ↑(d e) = χ ^ w e)
+  [Fintype (ReflectedEntropy.CutGramEffectiveNetwork.HalfInput ends d bulk U)] :
+  let M := ReflectedEntropy.WedgeFlatness.groupedMap ends d bulk U region hs y;
+  ↑(ReflectedEntropy.Realignment.realign (M * M.conjTranspose)).rank ≤
+    χ ^ (2 * ∑ e ∈ ReflectedEntropy.CenteredNetworkGraphRank.seam ends U side, w e)
+ReflectedEntropy.WedgeOverlap.geometric_moment_lower.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3}
+  [Fintype V] [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (hAB : Disjoint A B)
+  (hABC : Disjoint (A ∪ B) C) (base : V → Bool) (m n : ℝ) (hm : 0 < m) (hn : 1 < n) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) (ε : ℝ) :
+  0 < ε →
+    ε < 1 →
+      Filter.Tendsto
+        (fun i =>
+          (ReflectedEntropy.GaussianMoments.productGaussian
+                (ReflectedEntropy.NetworkPolynomial.ScalarIndex
+                  (ReflectedEntropy.TensorContractions.LocalIndex ends (d i)))).real
+            {y |
+              Real.exp
+                  ((1 - n) *
+                    ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy ends (d i)
+                      (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+                        (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+                      (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+                        (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+                          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+                        A B)
+                      m n y) <
+                (1 - ε) ^ n *
+                  χ i ^
+                    (-(ReflectedEntropy.NetworkTriwayEnvelope.triwayMinimum ends w A B C n -
+                        n * ReflectedEntropy.Triway.cutCost ends w base))})
+        l (nhds 0)
+ReflectedEntropy.WedgeTight.physical_lower.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [Fintype V]
+  [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C)
+  (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty) (chosen base : V → Bool) (a : (V → Bool) → ℝ) (m n : ℝ)
+  (hm : 0 < m) (hn : 1 < n)
+  (hgeo :
+    ReflectedEntropy.DualDiagramAsymptotics.Geometry ends w
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.NetworkComponentGeometry.internalBoundary A B) chosen base a n)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e)
+  [∀ (i : I) (v : V), Nonempty (ReflectedEntropy.TensorContractions.LocalIndex ends (d i) v)] :
+  ReflectedEntropy.WedgeTight.LowerBound
+    (fun i =>
+      ReflectedEntropy.GaussianMoments.productGaussian
+        (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+    l χ
+    (fun i =>
+      ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy ends (d i)
+        (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+        (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          A B)
+        m n)
+    (ReflectedEntropy.replicaCost n
+        (ReflectedEntropy.Triway.cutCost ends w chosen - ReflectedEntropy.Triway.cutCost ends w base) (a chosen) /
+      (n - 1))
+ReflectedEntropy.WedgeTight.network_tight_triway.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3}
+  [Fintype V] [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (hAB : Disjoint A B)
+  (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty) (base : V → Bool) (m n : ℝ)
+  (hm : 0 < m) (hn : 1 < n) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.WedgeTight.BoundedError
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m n)
+      ((ReflectedEntropy.NetworkTriwayEnvelope.triwayMinimum ends w A B C n -
+          n * ReflectedEntropy.Triway.cutCost ends w base) /
+        (n - 1)) ∧
+    ReflectedEntropy.WedgeTight.BoundedError
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.haarEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m n)
+      ((ReflectedEntropy.NetworkTriwayEnvelope.triwayMinimum ends w A B C n -
+          n * ReflectedEntropy.Triway.cutCost ends w base) /
+        (n - 1))
+ReflectedEntropy.WedgeTight.network_tight_vonNeumann.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3}
+  [Fintype V] [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (hAB : Disjoint A B)
+  (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty) (base : V → Bool) (m : ℝ)
+  (hm : 0 < m) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (χ : I → ℝ) (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.WedgeTight.BoundedError
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkVonNeumannHaar.gaussianVonNeumann ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m)
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base) ∧
+    ReflectedEntropy.WedgeTight.BoundedError
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkVonNeumannHaar.haarVonNeumann ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m)
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base)
+ReflectedEntropy.WedgeEndpoint.joint_network_limit.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3}
+  [Fintype V] [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (hAB : Disjoint A B)
+  (hABC : Disjoint (A ∪ B) C) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty) (base : V → Bool) (m : ℝ)
+  (hm : 0 < m) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (n : I → ℝ) (hn : ∀ᶠ (i : I) in l, 1 < n i) (hlim : Filter.Tendsto n l (nhds 1)) (χ : I → ℝ)
+  (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.WedgeEndpoint.InProbability
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m (n i))
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base) ∧
+    ReflectedEntropy.WedgeEndpoint.InProbability
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.haarEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m (n i))
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base)
+ReflectedEntropy.WedgeTight.joint_network_tight.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {I : Type u_3} [Fintype V]
+  [Fintype E] (ends : E → V × V) (w : E → ℝ) (A B C : Finset V) (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C)
+  (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty) (base : V → Bool) (m : ℝ) (hm : 0 < m) (hw : ∀ (e : E), 0 < w e)
+  (hb :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) base)
+  (hmin :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w base ≤ ReflectedEntropy.Triway.cutCost ends w U)
+  (hunique :
+    ∀ (U : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) U →
+        ReflectedEntropy.Triway.cutCost ends w U = ReflectedEntropy.Triway.cutCost ends w base → U = base)
+  (l : Filter I) (n : I → ℝ) (hn : ∀ᶠ (i : I) in l, 1 < n i) (hlim : Filter.Tendsto n l (nhds 1)) (χ : I → ℝ)
+  (hχone : ∀ (i : I), 1 < χ i) (hχ : Filter.Tendsto χ l Filter.atTop) (d : I → E → ℕ)
+  (hd : ∀ (i : I) (e : E), ↑(d i e) = χ i ^ w e) :
+  ReflectedEntropy.WedgeTight.BoundedError
+      (fun i =>
+        ReflectedEntropy.GaussianMoments.productGaussian
+          (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex ends (d i))))
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m (n i))
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base) ∧
+    ReflectedEntropy.WedgeTight.BoundedError
+      (fun i =>
+        ReflectedEntropy.GaussianHaarTensor.tensorHaar fun v =>
+          ReflectedEntropy.TensorContractions.LocalIndex ends (d i) ↑v)
+      l χ
+      (fun i =>
+        ReflectedEntropy.NetworkHaarEntropy.haarEntropy ends (d i)
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+            (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+              (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+            A B)
+          m (n i))
+      (2 * ReflectedEntropy.NetworkFiniteOptimization.internalMinimum ends w A B base)

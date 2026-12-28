@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HH}{\mathcal H}
+\title{Replacing Lemma 32 by cut-map spectral flatness}
+\author{Mathematical repair note for arXiv:2409.17218}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The rank-independent trace-norm estimate in Lemma 32 of
+\href{https://arxiv.org/abs/2409.17218}{Akers--Faulkner--Lin--Rath}
+is false for arbitrary density matrices.  Under the paper's fixed-graph,
+flat-bond, strictly unique outer-cut hypotheses, centered Gaussian Wick
+moments instead give operator-norm flatness of both cut Gram matrices.
+Positivity of the reflected replica spectral measure then compares the
+physical square-root moment directly and multiplicatively with the
+$m=2$ moment.  This replaces the use of Lemma 32, the small-eigenvalue
+cutoff, and the polynomial approximation in Appendix B.3.  The proof
+below is an ordinary mathematical proof.  Lean now checks the finite
+permutation and coarea estimates, the scalar spectral comparison, the
+full finite complex Gaussian Wick formula, and spectral/operator-norm
+tails from actual Hermitian trace moments.  Actual Gaussian tensor-amplitude
+replica integration and graph index-loop counts are now checked as well.
+The centered cut-Gram trace-moment bounds have since been formalized,
+and a new direct Lean proof establishes the leading physical entropy
+limit for every fixed real $m>0$, $n>1$, with the $n=1$ endpoint
+proved separately.  This note's original integer-replica route retains
+the finite replica optimization and doubled-replica concentration as
+separate inputs; those original statements are not assumed by the new
+direct proof.  See \texttt{theorem\_status.md} and the updated verification
+note for the exact distinction between the leading limit and the
+stronger unscaled intermediate claims.
+\end{abstract}
+
+\section{Hypotheses and normalization}
+
+Let $G=(V,E)$ be a fixed finite ordinary undirected graph, with boundary
+$\partial V=A\sqcup B\sqcup C$.  Each edge has dimension
+$D_e=\chi^{w_e}$, where $w_e>0$ is fixed and $\chi\to\infty$ runs along
+a sequence for which the dimensions are integers.  The proof is equally
+valid whenever these equalities hold along the chosen sequence.  The
+internal tensors are independent complex Haar unit vectors and the
+bonds are maximally entangled.  For an admissible $AB:C$ vertex cut
+$W$ (containing $A\cup B$ and disjoint from $C$), write
+\[
+ b(W)=\sum_{e\in\partial W}w_e.
+\]
+Assume that the minimizer $W_0$ is unique and that
+\begin{equation}\label{eq:gap}
+ C_0=b(W_0),\qquad b(W)\ge C_0+g\quad(W\ne W_0),\qquad g>0.
+\end{equation}
+If there is no other admissible cut, $g$ can be arbitrary; the
+nonempty centered terms below then do not arise.  Put
+\[
+ r=\prod_{e\in\partial W_0}D_e=\chi^{C_0}.
+\]
+No triway-cut uniqueness is needed until the final invocation of the
+paper's integer-replica theorem.
+
+We may replace every Haar tensor by a tensor of independent standard
+complex Gaussian entries.  Indeed, $g_v/\|g_v\|$ is Haar, the radial
+variables are independent of these directions, and multiplying a tensor
+by a nonzero scalar multiplies the entire boundary vector by that scalar.
+The normalized boundary state is therefore unchanged, sample by sample,
+under this coupling.  All following probability statements about the
+normalized state consequently apply to the original Haar ensemble.
+
+Cut every edge of $\partial W_0$.  For $S=W_0$ or $S=V\setminus W_0$,
+let $\widetilde M_S:\mathbb C^r\to\HH_{\partial V\cap S}$ be the
+half-network map formed from these Gaussian tensors, using unnormalized
+index contractions (a bond has coefficients $\delta_{ij}$).  Cut-edge
+indices are its inputs, and boundary indices are its outputs.  Define
+\begin{equation}\label{eq:mapnorm}
+ a_S=\prod_{e:\,e\subset S}D_e,\qquad
+ M_S=a_S^{-1/2}\widetilde M_S,\qquad G_S=M_S^\dagger M_S.
+\end{equation}
+Here the product includes edges with boundary endpoints, including
+boundary--boundary edges.  Contracting one Gaussian tensor double gives
+an identity on all its incident indices.  Each entirely internal edge
+then supplies one free index sum, and a cut input index is unsummed.
+Consequently $\E G_S=I_r$.  Formula~\eqref{eq:mapnorm} also handles
+tensor-free pieces: an input--output bond is an identity map, and a
+boundary--boundary bond contributes its squared norm $D_e$.
+
+The raw boundary vector can, up to an irrelevant deterministic scalar,
+be chosen to be
+\begin{equation}\label{eq:rawstate}
+ |\psi\rangle=(M_L\otimes M_R)|\Phi_r\rangle,
+ \qquad |\Phi_r\rangle=r^{-1/2}\sum_{j=1}^r|j,j\rangle,
+\end{equation}
+where $L=W_0$, $R=V\setminus W_0$.  Let
+$R_{AB}=\Tr_C|\psi\rangle\langle\psi|$ and
+$\rho=R_{AB}/\Tr R_{AB}$.
+This normalization is defined almost surely: a boundary coefficient is
+a polynomial in the Gaussian tensor entries, and choosing all tensor
+entries strictly positive makes a compatible boundary coefficient
+nonzero.  Its zero set has Lebesgue measure zero, and the joint Gaussian
+law is absolutely continuous.  Tensor-free networks give a nonzero
+constant coefficient instead.
+
+\section{Centered Wick moments and operator flatness}
+
+For a bulk vertex $v$, its Gaussian double is
+$D_v=|g_v\rangle\langle g_v|=I+Z_v$, where $\E Z_v=0$.
+The Gram matrix is multilinear in these doubles.  Expanding it gives
+\begin{equation}\label{eq:gramdecomp}
+ G_S=I_r+\sum_{\varnothing\ne T\subset S\setminus\partial V}K_T.
+\end{equation}
+The term $K_T$ inserts $Z_v$ at $v\in T$ and identities at all other
+bulk vertices, with the same contractions and scalar $a_S^{-1}$ as in
+$G_S$.  Each $K_T$ is Hermitian; equivalently, it is the corresponding
+product of partial expectation and centering operators applied to the
+Hermitian random matrix $G_S$.
+
+\begin{lemma}[Exact centered replica identity]\label{lem:wick}
+For $p=2\ell$ with $\ell\ge1$ and $T\ne\varnothing$,
+\begin{equation}\label{eq:wickexact}
+ \E\Tr K_T^p
+ =r^p\sum_{\substack{\sigma_v\in S_p\ \ (v\in T)\\
+                      \sigma_v\text{ has no fixed point}}}
+       \chi^{-\mathcal E_S(\sigma)}.
+\end{equation}
+In this energy every inactive bulk vertex and every output boundary
+vertex is pinned to $\id$, every cut input is pinned to
+$\gamma=(1\,2\,\cdots\,p)$, and
+\[
+ \mathcal E_S(\sigma)=
+ \sum_{e\subset S}w_e d(\sigma_u,\sigma_v)
+ +\sum_{e=\{u,v\}\in\partial W_0,\ u\in S}
+                w_e d(\sigma_u,\gamma),
+ \qquad d(\sigma,\tau)=p-\#(\sigma\tau^{-1}).
+\]
+For a boundary endpoint $u$, $\sigma_u=\id$ in this formula.
+\end{lemma}
+
+\begin{proof}
+For one vertex and $p$ replica doubles, the complex Gaussian Wick rule
+assigns a permutation $\sigma\in S_p$ with coefficient one, pairing
+the ket of replica $a$ with the bra of replica $\sigma(a)$.  Expanding
+each centered double as $D-I$ cancels exactly those Wick assignments
+having a fixed point.  More explicitly, an assignment with fixed-point
+set $F$ has coefficient $\sum_{J\subset F}(-1)^{|J|}$, which is zero
+unless $F=\varnothing$, and is one otherwise.  At inactive vertices,
+the deterministic identities pin the permutation to $\id$.
+
+On an entirely internal edge the number of replica index loops is
+$\#(\sigma_u\sigma_v^{-1})$; the normalization $a_S^{-p}$ divides
+its contribution by $D_e^p$, leaving $D_e^{-d(\sigma_u,\sigma_v)}$.
+An output trace pins its boundary permutation to $\id$.  On a cut
+input edge the cyclic trace of $K_T^p$ pins the external permutation to
+$\gamma$, and there is no factor $D_e^{-p}$ in $a_S^{-p}$.
+That edge therefore contributes
+$D_e^{\#(\sigma_u\gamma^{-1})}
+=D_e^pD_e^{-d(\sigma_u,\gamma)}$.
+Multiplying the cut-edge factors gives exactly $r^p$.
+All terms are nonnegative and all coefficients equal one.
+\end{proof}
+
+\begin{lemma}[Gap cost]\label{lem:gapcost}
+Every assignment in \eqref{eq:wickexact} obeys
+\begin{equation}\label{eq:gapcost}
+ \mathcal E_S(\sigma)\ge(p-1)C_0+\ell g.
+\end{equation}
+Consequently, with a constant depending only on $\ell$ and the graph,
+\begin{equation}\label{eq:grammoment}
+ \E\Tr K_T^{2\ell}\le( (2\ell)! )^{|T|}
+                    r\chi^{-\ell g}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $h_v=d(\sigma_v,\id)\in\{0,\ldots,p-1\}$.
+The triangle inequality gives
+$d(\sigma_u,\sigma_v)\ge|h_u-h_v|$.
+Output and inactive pins have height zero and input pins have height
+$p-1$.  A derangement has at most $p/2=\ell$ cycles, and hence
+$h_v=p-\#\sigma_v\ge\ell$ for $v\in T$.
+
+For $k=1,\ldots,p-1$, let $H_k$ be the physical vertices of $S$
+whose height is at least $k$, with all cut-input terminals on this
+height side and all output terminals on the other side.  The elementary
+discrete coarea identity
+\[
+ |h_u-h_v|=\sum_{k=1}^{p-1}
+       |\mathbf1_{h_u\ge k}-\mathbf1_{h_v\ge k}|
+\]
+implies that the energy is at least the sum of these $p-1$ cut costs.
+Each is the cost of an admissible original $AB:C$ cut:
+\[
+ W_k=W_0\setminus H_k\quad(S=W_0),\qquad
+ W_k=W_0\cup H_k\quad(S=V\setminus W_0).
+\]
+These correspondences include the original seam edges: a seam edge
+contributes precisely when its endpoint in $S$ lies outside $H_k$.
+Internal half-network edges contribute precisely when their endpoints
+are on different sides of $H_k$.  All output boundary vertices have
+height zero, so the original terminal requirements are respected.
+
+Every one of these cuts costs at least $C_0$.  For $k\le\ell$, the
+nonempty set $T$ lies in $H_k$, so $W_k\ne W_0$ and its cost is at
+least $C_0+g$.  This proves \eqref{eq:gapcost}.  There are at most
+$(p!)^{|T|}$ assignments; substituting the energy bound into
+\eqref{eq:wickexact}, and using
+$r^p\chi^{-(p-1)C_0}=r$, proves \eqref{eq:grammoment}.
+\end{proof}
+
+\begin{proposition}[Uniform cut-map flatness]\label{prop:opflat}
+For every $0<\alpha<g/2$ and every $\beta>0$ there is a constant
+$C_{\alpha,\beta,G}$ such that, for all sufficiently large $\chi$,
+\begin{equation}\label{eq:opflat}
+ \Prb\left(\max_{S=L,R}\|G_S-I_r\|_{\op}>
+               \chi^{-\alpha}\right)
+ \le C_{\alpha,\beta,G}\chi^{-\beta}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $K_T$ is Hermitian, $\|K_T\|_{\op}^{2\ell}\le\Tr K_T^{2\ell}$.
+The triangle inequality, a union bound over the fixed finite number of
+nonempty subsets $T$, and Markov's inequality therefore give
+\[
+ \Prb(\|G_S-I_r\|_{\op}>\varepsilon)
+ \le C_{\ell,G}\,r\chi^{-\ell g}\varepsilon^{-2\ell}.
+\]
+If the half has no random vertices its Gram matrix is exactly $I_r$.
+Otherwise put $\varepsilon=\chi^{-\alpha}$ and choose the fixed
+integer $\ell$ so large that
+$\ell(g-2\alpha)-C_0\ge\beta$.
+Finally take a union bound over the two halves.  No limit with a growing
+replica number is used: $\ell$ is fixed before $\chi\to\infty$.
+\end{proof}
+
+\begin{corollary}[Flat normalized support]\label{cor:rho}
+On the event $\|G_L-I_r\|_{\op},\|G_R-I_r\|_{\op}\le\varepsilon<1$,
+the density matrix $\rho$ has rank $r$.  Its nonzero eigenvalues
+$\lambda_i$ satisfy
+\begin{equation}\label{eq:normspec}
+ u^{-1}\le r\lambda_i\le u,\qquad
+ u=\left(\frac{1+\varepsilon}{1-\varepsilon}\right)^2.
+\end{equation}
+In particular, for small $\varepsilon$, they lie in
+$[1-\delta,1+\delta]$ after multiplying by $r$, where
+\begin{equation}\label{eq:delta}
+ \delta=u-1=\frac{4\varepsilon}{(1-\varepsilon)^2}=O(\varepsilon).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+In cut bases the raw boundary matrix is
+$r^{-1/2}M_LM_R^{\mathsf T}$, so
+$rR_{AB}=M_LG_R^{\mathsf T}M_L^\dagger$.
+Both Gram matrices are positive definite.  The nonzero spectrum of
+this matrix is the spectrum of
+$G_L^{1/2}G_R^{\mathsf T}G_L^{1/2}$, which lies in
+$[(1-\varepsilon)^2,(1+\varepsilon)^2]$ by the Loewner order.
+Its rank is $r$, and $N=\Tr R_{AB}$ lies in the same interval, since
+it is the average of these $r$ rescaled eigenvalues.
+Dividing them by $N$ proves \eqref{eq:normspec}.
+Finally $u^{-1}\ge1-(u-1)$ for $u\ge1$.
+\end{proof}
+
+\begin{lemma}[A corrected cutoff estimate]\label{lem:corrected32}
+Let $\rho$ be a rank-$r$ density matrix and suppose its nonzero
+rescaled eigenvalues lie in $[1-\delta,1+\delta]$, with
+$0\le\delta<1$.  If $f:\mathbb R\to\mathbb R$ is $L$-Lipschitz,
+$L\ge0$, and $f(t)=0$ for $t\ge0$, then for unit vectors
+$\eta_1,\eta_2$ in the support of $\rho$,
+\[
+ |\langle\eta_1,f(\log(r\rho))\eta_2\rangle|
+ \le L[-\log(1-\delta)].
+\]
+The logarithm and functional calculus here are restricted to the support.
+\end{lemma}
+
+\begin{proof}
+For a rescaled eigenvalue $x\ge1$, $f(\log x)=0$.
+For $1-\delta\le x<1$, Lipschitz continuity and $f(0)=0$ give
+$|f(\log x)|\le L|\log x|\le L[-\log(1-\delta)]$.
+The same bound on the operator norm gives the stated matrix-element
+estimate by Cauchy--Schwarz.
+\end{proof}
+
+This gives a valid version of the cutoff estimate after proving
+relative spectral flatness.  The direct comparison below dispenses
+with the cutoff entirely.
+
+\section{A positive spectral comparison replaces the cutoff}
+
+For $m>0$ define the normalized canonical purification and reflected
+moment by
+\[
+ |\Psi_m\rangle=
+ \frac{|\rho^{m/2}\rangle}{\sqrt{\Tr\rho^m}},\qquad
+ Q_m=\Tr\left(\Tr_{BB^*}|\Psi_m\rangle\langle\Psi_m|\right)^n,
+ \qquad n\in\mathbb Z_{\ge2}.
+\]
+Vectorization uses the complex-conjugate Hilbert space on the starred
+copy.  Let $U_A$ cyclically permute the $n$ copies of $A$ in
+$(\HH_A\otimes\HH_B)^{\otimes n}$ and act identically on $B$.
+The replica trace identity gives the unnormalized moment
+\begin{align}
+ F_m&=Q_m(\Tr\rho^m)^n\nonumber\\
+ &=\Tr\left[(\rho^{m/2})^{\otimes n}U_A
+             (\rho^{m/2})^{\otimes n}U_A^\dagger\right].
+ \label{eq:traceidentity}
+\end{align}
+For clarity, \eqref{eq:traceidentity} follows by writing the reduced-state
+moment as the expectation of the cyclic permutation on $AA^*$ in
+$|\rho^{m/2}\rangle^{\otimes n}$.  This permutation is
+$U_A\otimes\overline{U_A}$.  The vectorization identity
+$\langle X|(U\otimes\overline U)|X\rangle
+=\Tr(X^\dagger U X U^\dagger)$, applied to
+$X=(\rho^{m/2})^{\otimes n}$, gives the displayed trace.
+
+Diagonalize $\rho=\sum_i\lambda_i|e_i\rangle\langle e_i|$, including
+zero eigenvalues in a complete basis.  For multi-indices $I,J$ of
+length $n$, put $\lambda_I=\prod_{a=1}^n\lambda_{i_a}$.  Then
+\begin{equation}\label{eq:positiveatoms}
+ F_m=\sum_{I,J}(\lambda_I\lambda_J)^{m/2}c_{IJ},
+ \qquad c_{IJ}=|\langle e_I|U_A|e_J\rangle|^2\ge0.
+\end{equation}
+The coefficients depend on the eigenvectors, but do not depend on $m$.
+This is the positive atomic spectral measure used in Section 5 of the
+paper.  An uncontrolled mass at eigenvalue zero is harmless here:
+its contribution vanishes for every $m>0$.
+
+\begin{lemma}[Deterministic relative comparison]\label{lem:compare}
+Suppose $\rho$ is a density matrix of rank $r$ whose nonzero rescaled
+eigenvalues $x_i=r\lambda_i$ lie in $[1-\delta,1+\delta]$, with
+$0\le\delta<1$.  Then
+\begin{equation}\label{eq:ratio}
+ (1+\delta)^{-n}\le\frac{Q_1}{Q_2}
+ \le (1-\delta)^{-n}(1+\delta^2)^n.
+\end{equation}
+Consequently, for $\delta\le1/2$,
+\begin{equation}\label{eq:entropycompare}
+ \left|S_R^{(1,n)}-S_R^{(2,n)}\right|
+ \le\frac{n}{n-1}\big[-\log(1-\delta)+\log(1+\delta^2)\big]
+ \le\frac{5n}{2(n-1)}\delta,
+ \qquad S_R^{(m,n)}=-\frac{\log Q_m}{n-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ A_m=r^{nm}F_m,\qquad
+ T_m=r^{m-1}\Tr\rho^m=\frac1r\sum_{i=1}^r x_i^m.
+\]
+Exact cancellation of normalization factors gives
+$Q_m=r^{-n}A_m/T_m^n$.
+Every nonzero atom of $A_m$ is $c_{IJ}z_{IJ}^{m/2}$ with
+$z_{IJ}=\prod_a x_{i_a}x_{j_a}\in
+[(1-\delta)^{2n},(1+\delta)^{2n}]$.
+Thus positivity of $c_{IJ}$ gives
+\[
+ (1+\delta)^{-n}A_2\le A_1\le(1-\delta)^{-n}A_2.
+\]
+The moment $A_2$ is positive because it is a positive multiple of a
+nonzero reduced density matrix's $n$th trace moment.
+Since $r^{-1}\sum_i x_i=1$,
+\[
+ T_1=1,\qquad
+ T_2=1+\frac1r\sum_i(x_i-1)^2\in[1,1+\delta^2].
+\]
+The identity $Q_1/Q_2=(A_1/A_2)T_2^n$ proves
+\eqref{eq:ratio}.  Taking logarithms proves the first inequality in
+\eqref{eq:entropycompare}.  For $\delta\le1/2$,
+$-\log(1-\delta)\le2\delta$ and
+$\log(1+\delta^2)\le\delta^2\le\delta/2$.
+\end{proof}
+
+\begin{remark}[Fixed positive real $m$]
+The same proof gives $Q_m/Q_2\to1$ for every fixed $m>0$ when
+$\delta\to0$.  Explicitly, set $a=1-\delta$, $b=1+\delta$ and
+$t=n(m-2)$.  Then
+\[
+ \min(a^t,b^t)\le\frac{A_m}{A_2}\le\max(a^t,b^t),
+ \qquad a^m\le T_m\le b^m,
+ \qquad \frac{Q_m}{Q_2}=\frac{A_m}{A_2}
+                         \left(\frac{T_2}{T_m}\right)^n.
+\]
+These bounds tend to one and their logarithms are $O_{m,n}(\delta)$.
+This continues the purification index $m$ at fixed integer $n$.
+It does not continue the reflected R\'enyi index $n$ away from integers.
+\end{remark}
+
+\section{Application to Lemma 25 and the mean theorem}
+
+\begin{theorem}[Replacement for the use of Lemma 32]\label{thm:repair}
+Under \eqref{eq:gap}, for every fixed integer $n\ge2$,
+\begin{equation}\label{eq:mainrepair}
+ \frac{Q_1}{Q_2}\xrightarrow{\Prb}1,\qquad
+ S_R^{(1,n)}-S_R^{(2,n)}\xrightarrow{\Prb}0.
+\end{equation}
+In fact, for each $0<\alpha<g/2$ and $\beta>0$, the entropy
+difference is $O_n(\chi^{-\alpha})$ outside an event of probability
+$O_{\alpha,\beta,G}(\chi^{-\beta})$.  Moreover
+\begin{equation}\label{eq:meanrepair}
+ \E\left|S_R^{(1,n)}-S_R^{(2,n)}\right|\longrightarrow0.
+\end{equation}
+The same assertions hold with $1$ replaced by any fixed real $m>0$.
+\end{theorem}
+
+\begin{proof}
+Combine Proposition~\ref{prop:opflat}, Corollary~\ref{cor:rho}, and
+Lemma~\ref{lem:compare}; use the preceding remark for general $m$.
+For the mean assertion let $d_A$ be the fixed exponent satisfying
+$\dim\HH_A=\chi^{d_A}$ (the sum of the incident edge weights at
+the boundary vertices in $A$, counting each boundary leg).
+Every normalized reflected reduced state acts on
+$\HH_A\otimes\HH_A^*$, so
+\[
+ 0\le S_R^{(m,n)}\le\log\dim(\HH_A\otimes\HH_A^*)
+ =2d_A\log\chi.
+\]
+Split the expectation according to the flatness event.  On that event
+the difference is $O_{m,n}(\chi^{-\alpha})$; on its complement its
+absolute value is at most $2d_A\log\chi$.  Taking any $\beta>0$ in
+\eqref{eq:opflat} proves \eqref{eq:meanrepair}.
+\end{proof}
+
+Let $\mathcal A_{\mathbf t}$ be the weighted triway-cut minimum with
+tensions $\mathbf t=(2(n-1),n,n)$, and put
+\[
+ D=\mathcal A_{\mathbf t}-nC_0.
+\]
+The remaining integer-replica dependency can be stated precisely as
+\begin{equation}\label{eq:integerinput}
+ \chi^D Q_2\xrightarrow{\Prb}1.
+\end{equation}
+It uses the finite $m=2$ optimization theorem, uniqueness of its
+minimizer, and the corresponding two-copy replica estimate.  For
+example, in the raw Gaussian normalization used above, it follows from
+\[
+ Z_\chi=\chi^{\mathcal A_{\mathbf t}}F_2(R_{AB}),\qquad
+ \E Z_\chi\to1,\quad \E Z_\chi^2\to1,
+\]
+because $Z_\chi\to1$ in $L^2$, while
+$r\Tr R_{AB}^2\to1$ in probability by Corollary~\ref{cor:rho}'s
+raw-spectrum bounds, and
+\[
+ \chi^D Q_2=
+ \frac{Z_\chi}{(r\Tr R_{AB}^2)^n}.
+\]
+These first- and second-moment asymptotics are the finite replica
+dependencies; no polynomial covariance formula is needed in the repair.
+They must be certified separately when formalizing the full theorem.
+
+Assuming \eqref{eq:integerinput}, Theorem~\ref{thm:repair} gives
+\[
+ \chi^D Q_1\xrightarrow{\Prb}1,\qquad
+ S_R^{(1,n)}-\frac{D}{n-1}\log\chi\xrightarrow{\Prb}0,
+\]
+which is the physical $m=1$ conclusion of Lemma 25.
+The uniform boundary-dimension bound used in the preceding proof then
+gives, by bounded convergence in probability,
+\[
+ \lim_{\chi\to\infty}\frac{\E S_R^{(1,n)}}{\log\chi}
+ =\frac{\mathcal A_{\mathbf t}-nC_0}{n-1}.
+\]
+Thus the analytical $m\to1$ passage needs neither the false
+rank-independent estimate nor a zeroth moment of the spectral measure.
+The proof uses a fixed positive outer-cut gap and a fixed finite graph;
+it does not address a closing gap or a growing graph.
+
+\end{document}
