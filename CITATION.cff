@@ -1,11 +1,10 @@
 cff-version: "1.2.0"
-message: "Please cite this software when using the EP formalization. Please also cite the upstream formalization identified in THIRD_PARTY_NOTICES.md."
+message: "Please cite this software when using the EP or EF formalizations. Please also cite the upstream formalization identified in THIRD_PARTY_NOTICES.md."
 type: software
-title: "Entanglement of Purification and the Entanglement Wedge Cross Section in Random Tensor Networks: A Lean Proof of Leading-Order Equality"
+title: "Entanglement of Purification and Entanglement of Formation in Random Tensor Networks"
 authors:
   - family-names: Yoshida
     given-names: Beni
     affiliation: Perimeter Institute for Theoretical Physics
-version: "1.0.0"
-doi: "10.5281/zenodo.25701859"
-repository-code: "https://github.com/beniyoshida/EP-EW-Lean"
+version: "1.1.0"
+repository-code: "https://github.com/beniyoshida/RTN-Entanglement-Lean"

@@ -1,0 +1,445 @@
+structure EntanglementOfFormation.IsEnsemble.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} [Fintype A] [Fintype B]
+  {ι : Type u_3} [Fintype ι] (ρ : Matrix (Prod A B) (Prod A B) Complex) (p : ι → Real) (F : ι → Matrix A B Complex) :
+  Prop
+number of parameters: 9
+fields:
+  EntanglementOfFormation.IsEnsemble.nonneg : ∀ (i : ι),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)) (p i)
+  EntanglementOfFormation.IsEnsemble.total : @Eq Real (∑ i, p i) (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne))
+  EntanglementOfFormation.IsEnsemble.unit : ∀ (i : ι),
+      @Eq Real (@ReflectedEntropy.ReflectedState.frobeniusSq A B inst✝² inst✝¹ (F i))
+        (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne))
+  EntanglementOfFormation.IsEnsemble.mixture : @Eq (Matrix (Prod A B) (Prod A B) Complex)
+      (∑ i,
+        @HSMul.hSMul Real (Matrix (Prod A B) (Prod A B) Complex) (Matrix (Prod A B) (Prod A B) Complex)
+          (@instHSMul Real (Matrix (Prod A B) (Prod A B) Complex)
+            (@Matrix.smul (Prod A B) (Prod A B) Real Complex
+              (@Algebra.toSMul Real Complex
+                (@Semifield.toCommSemiring Real (@Field.toSemifield Real (@NormedField.toField Real Real.normedField)))
+                (@Ring.toSemiring Complex
+                  (@SeminormedRing.toRing Complex
+                    (@SeminormedCommRing.toSeminormedRing Complex
+                      (@NormedCommRing.toSeminormedCommRing Complex
+                        (@NormedField.toNormedCommRing Complex Complex.instNormedField)))))
+                (@NormedAlgebra.toAlgebra Real Complex Real.normedField
+                  (@SeminormedCommRing.toSeminormedRing Complex
+                    (@NormedCommRing.toSeminormedCommRing Complex
+                      (@NormedField.toNormedCommRing Complex Complex.instNormedField)))
+                  (@RCLike.toNormedAlgebra Complex Complex.instRCLike)))))
+          (p i) (@EntanglementOfPurification.MatrixIdentity.ketBra A B (F i) (F i)))
+      ρ
+constructor:
+  EntanglementOfFormation.IsEnsemble.mk.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} [Fintype A] [Fintype B]
+    {ι : Type u_3} [Fintype ι] {ρ : Matrix (Prod A B) (Prod A B) Complex} {p : ι → Real} {F : ι → Matrix A B Complex}
+    (nonneg : ∀ (i : ι), @LE.le Real Real.instLE (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)) (p i))
+    (total : @Eq Real (∑ i, p i) (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+    (unit :
+      ∀ (i : ι),
+        @Eq Real (@ReflectedEntropy.ReflectedState.frobeniusSq A B inst✝ inst✝¹ (F i))
+          (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne)))
+    (mixture :
+      @Eq (Matrix (Prod A B) (Prod A B) Complex)
+        (∑ i,
+          @HSMul.hSMul Real (Matrix (Prod A B) (Prod A B) Complex) (Matrix (Prod A B) (Prod A B) Complex)
+            (@instHSMul Real (Matrix (Prod A B) (Prod A B) Complex)
+              (@Matrix.smul (Prod A B) (Prod A B) Real Complex
+                (@Algebra.toSMul Real Complex
+                  (@Semifield.toCommSemiring Real
+                    (@Field.toSemifield Real (@NormedField.toField Real Real.normedField)))
+                  (@Ring.toSemiring Complex
+                    (@SeminormedRing.toRing Complex
+                      (@SeminormedCommRing.toSeminormedRing Complex
+                        (@NormedCommRing.toSeminormedCommRing Complex
+                          (@NormedField.toNormedCommRing Complex Complex.instNormedField)))))
+                  (@NormedAlgebra.toAlgebra Real Complex Real.normedField
+                    (@SeminormedCommRing.toSeminormedRing Complex
+                      (@NormedCommRing.toSeminormedCommRing Complex
+                        (@NormedField.toNormedCommRing Complex Complex.instNormedField)))
+                    (@RCLike.toNormedAlgebra Complex Complex.instRCLike)))))
+            (p i) (@EntanglementOfPurification.MatrixIdentity.ketBra A B (F i) (F i)))
+        ρ) :
+    @EntanglementOfFormation.IsEnsemble A B inst✝ inst✝¹ ι inst✝² ρ p F
+'EntanglementOfFormation.IsEnsemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EntanglementOfFormation.achievable.{u_1, u_2} : {A : Type u_1} →
+  {B : Type u_2} →
+    [inst : Fintype A] →
+      [inst : Fintype B] → [inst : DecidableEq A] → Matrix (Prod A B) (Prod A B) Complex → Set Real :=
+fun {A} {B} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A] ρ =>
+  @setOf Real fun s =>
+    ∃ m p F,
+      And (@EntanglementOfFormation.IsEnsemble A B inst inst_1 (Fin m) (Fin.fintype m) ρ p F)
+        (@Eq Real
+          (∑ i,
+            @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (p i)
+              (@EntanglementOfFormation.pureEntropy A B inst inst_1 inst_2 (F i)))
+          s)
+'EntanglementOfFormation.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EntanglementOfFormation.EF.{u_1, u_2} : {A : Type u_1} →
+  {B : Type u_2} →
+    [inst : Fintype A] → [inst : Fintype B] → [inst : DecidableEq A] → Matrix (Prod A B) (Prod A B) Complex → Real :=
+fun {A} {B} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A] ρ =>
+  @InfSet.sInf Real Real.instInfSet (@EntanglementOfFormation.achievable A B inst inst_1 inst_2 ρ)
+'EntanglementOfFormation.EF' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EntanglementOfFormation.SR2.{u_1, u_2} : {A : Type u_1} →
+  {B : Type u_2} →
+    [inst : Fintype A] →
+      [inst : Fintype B] →
+        [inst : DecidableEq A] → [inst : DecidableEq B] → Matrix (Prod A B) (Prod A B) Complex → Real :=
+fun {A} {B} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A] [inst_3 : DecidableEq B] ρ =>
+  @ReflectedEntropy.DensityEntropy.renyi (Prod A A) (Prod B B) (@instFintypeProd A A inst inst)
+    (fun a b => @instDecidableEqProd A A inst_2 inst_2 a b) (@instFintypeProd B B inst_1 inst_1)
+    (@ReflectedEntropy.Realignment.realign A B
+      (@cfc Real (Matrix (Prod A B) (Prod A B) Complex)
+        (@IsSelfAdjoint (Matrix (Prod A B) (Prod A B) Complex)
+          (@Matrix.instStar (Prod A B) Complex
+            (@InvolutiveStar.toStar Complex
+              (@StarAddMonoid.toInvolutiveStar Complex
+                (@AddCommMonoid.toAddMonoid Complex
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex
+                    (@NonUnitalNonAssocCommSemiring.toNonUnitalNonAssocSemiring Complex
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex
+                          (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                            (@NormedCommRing.toNonUnitalNormedCommRing Complex
+                              (@NormedField.toNormedCommRing Complex
+                                (@DenselyNormedField.toNormedField Complex
+                                  (@RCLike.toDenselyNormedField Complex Complex.instRCLike))))))))))
+                (@StarRing.toStarAddMonoid Complex
+                  (@NonUnitalNonAssocCommSemiring.toNonUnitalNonAssocSemiring Complex
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring Complex
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                          (@NormedCommRing.toNonUnitalNormedCommRing Complex
+                            (@NormedField.toNormedCommRing Complex
+                              (@DenselyNormedField.toNormedField Complex
+                                (@RCLike.toDenselyNormedField Complex Complex.instRCLike))))))))
+                  (@RCLike.toStarRing Complex Complex.instRCLike))))))
+        Real.instCommSemiring instStarRingReal Real.metricSpace EntanglementOfFormation.SR2._proof_1
+        instContinuousStarReal
+        (@instTopologicalSpaceMatrix (Prod A B) (Prod A B) Complex
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedRing.toPseudoMetricSpace Complex
+                (@SeminormedCommRing.toSeminormedRing Complex
+                  (@NormedCommRing.toSeminormedCommRing Complex
+                    (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))))
+        (@Matrix.instRing (Prod A B) Complex (@instFintypeProd A B inst inst_1)
+          (fun a b => @instDecidableEqProd A B inst_2 inst_3 a b) Complex.instRing)
+        (@Matrix.instStarRing (Prod A B) Complex (@instFintypeProd A B inst inst_1)
+          (@NonUnitalCommSemiring.toNonUnitalSemiring Complex
+            (@NonUnitalCommRing.toNonUnitalCommSemiring Complex
+              (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                (@NonUnitalCommCStarAlgebra.toNonUnitalNormedCommRing Complex
+                  (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))))
+          Complex.instStarRing)
+        (@Matrix.instAlgebra (Prod A B) Real Complex (@instFintypeProd A B inst inst_1)
+          (fun a b => @instDecidableEqProd A B inst_2 inst_3 a b) Real.instCommSemiring
+          (@Ring.toSemiring Complex Complex.instRing)
+          (@NormedAlgebra.toAlgebra Real Complex Real.normedField
+            (@SeminormedCommRing.toSeminormedRing Complex
+              (@NormedCommRing.toSeminormedCommRing Complex
+                (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))
+            (@RCLike.toNormedAlgebra Complex Complex.instRCLike)))
+        (@EntanglementOfFormation.SR2._proof_2 A B inst inst_1 inst_2 inst_3)
+        (fun x =>
+          @HPow.hPow Real Real Real (@instHPow Real Real Real.instPow) x
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@OfNat.ofNat Real 1 (@One.toOfNat1 Real Real.instOne))
+              (@OfNat.ofNat Real 2
+                (@instOfNatAtLeastTwo Real 2 Real.instNatCast EntanglementOfFormation.SR2._proof_3))))
+        ρ))
+    (@OfNat.ofNat Real 2 (@instOfNatAtLeastTwo Real 2 Real.instNatCast EntanglementOfFormation.SR2._proof_3))
+'EntanglementOfFormation.SR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EntanglementOfFormation.K.{u_1, u_2, u_3} : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      Matrix (Prod A B) C Complex →
+        [inst : Fintype A] →
+          [inst : Fintype B] → [inst : DecidableEq A] → [inst : DecidableEq B] → Matrix (Prod C C) (Prod C C) Complex :=
+fun {A} {B} {C} X [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A] [inst_3 : DecidableEq B] =>
+  @HMul.hMul (Matrix (Prod C C) (Prod (Prod A B) (Prod A B)) Complex)
+    (Matrix (Prod (Prod A B) (Prod A B)) (Prod C C) Complex) (Matrix (Prod C C) (Prod C C) Complex)
+    (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Prod C C) (Prod (Prod A B) (Prod A B)) (Prod C C) Complex
+      (@instFintypeProd (Prod A B) (Prod A B) (@instFintypeProd A B inst inst_1) (@instFintypeProd A B inst inst_1))
+      Complex.instMul
+      (@ENormedAddCommMonoid.toAddCommMonoid Complex
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@NormedField.toNormedCommRing Complex Complex.instNormedField))))))
+        (@NormedAddCommGroup.toENormedAddCommMonoid Complex Complex.instNormedAddCommGroup)))
+    (@HMul.hMul (Matrix (Prod C C) (Prod (Prod A B) (Prod A B)) Complex)
+      (Matrix (Prod (Prod A B) (Prod A B)) (Prod (Prod A B) (Prod A B)) Complex)
+      (Matrix (Prod C C) (Prod (Prod A B) (Prod A B)) Complex)
+      (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Prod C C) (Prod (Prod A B) (Prod A B))
+        (Prod (Prod A B) (Prod A B)) Complex
+        (@instFintypeProd (Prod A B) (Prod A B) (@instFintypeProd A B inst inst_1) (@instFintypeProd A B inst inst_1))
+        Complex.instMul
+        (@ENormedAddCommMonoid.toAddCommMonoid Complex
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedRing.toPseudoMetricSpace Complex
+                (@SeminormedCommRing.toSeminormedRing Complex
+                  (@NormedCommRing.toSeminormedCommRing Complex
+                    (@NormedField.toNormedCommRing Complex Complex.instNormedField))))))
+          (@NormedAddCommGroup.toENormedAddCommMonoid Complex Complex.instNormedAddCommGroup)))
+      (@Matrix.conjTranspose (Prod (Prod A B) (Prod A B)) (Prod C C) Complex
+        (@InvolutiveStar.toStar Complex
+          (@StarAddMonoid.toInvolutiveStar Complex
+            (@AddCommMonoid.toAddMonoid Complex
+              (@NonUnitalNonAssocSemiring.toAddCommMonoid Complex
+                (@NonUnitalNonAssocCommSemiring.toNonUnitalNonAssocSemiring Complex
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring Complex
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex
+                      (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                        (@NormedCommRing.toNonUnitalNormedCommRing Complex
+                          (@NormedField.toNormedCommRing Complex Complex.instNormedField))))))))
+            (@StarRing.toStarAddMonoid Complex
+              (@NonUnitalNonAssocCommSemiring.toNonUnitalNonAssocSemiring Complex
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring Complex
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Complex
+                    (@NonUnitalNormedCommRing.toNonUnitalCommRing Complex
+                      (@NormedCommRing.toNonUnitalNormedCommRing Complex
+                        (@NormedField.toNormedCommRing Complex Complex.instNormedField))))))
+              Complex.instStarRing)))
+        (@Matrix.kroneckerMap Complex Complex Complex (Prod A B) C (Prod A B) C
+          (fun x1 x2 => @HMul.hMul Complex Complex Complex (@instHMul Complex Complex.instMul) x1 x2) X X))
+      (@EntanglementOfFormation.swapA A B inst_2 inst_3))
+    (@Matrix.kroneckerMap Complex Complex Complex (Prod A B) C (Prod A B) C
+      (fun x1 x2 => @HMul.hMul Complex Complex Complex (@instHMul Complex Complex.instMul) x1 x2) X X)
+'EntanglementOfFormation.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.permutation_rounding.{u_1} {I : Type u_1} [DecidableEq I] (b : I → ℕ) [Fintype I]
+  (p q : Equiv.Perm I) :
+  ↑(EntanglementOfFormation.M b p q) + |EntanglementOfFormation.H b p - EntanglementOfFormation.H b q| ≤
+    2 * ↑(ReflectedEntropy.PermutationLength.cayleyDistance p q)
+'EntanglementOfFormation.permutation_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.equal_triway_energy.{u_1, u_2} {r : ℕ} {V : Type u_1} {E : Type u_2} [Fintype E]
+  (ends : E → V × V) (w : E → ℝ) {A B C : Finset V} {σ : V → Equiv.Perm (EntanglementOfFormation.Slot r)} [Fintype V]
+  (hr : 2 ≤ r) (hw : ∀ (e : E), 0 ≤ w e) (hp : EntanglementOfFormation.Pins A B C σ) :
+  ↑r * EntanglementOfFormation.equalMinimum ends w A B C +
+      (↑r - 2) * EntanglementOfFormation.abCutMinimum ends w A B C ≤
+    ReflectedEntropy.PermutationCoarea.permutationEnergy ends w σ
+'EntanglementOfFormation.equal_triway_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.ensemble_preimages.{u_1, u_2, u_3, u_5} {A : Type u_1} {B : Type u_2} {C : Type u_3}
+  {ι : Type u_5} [Fintype A] [Fintype B] [Fintype C] [Fintype ι] {p : ι → ℝ} {F : ι → Matrix A B ℂ}
+  {X : Matrix (A × B) C ℂ} (h : EntanglementOfFormation.IsEnsemble (ReflectedEntropy.ReflectedState.marginal X) p F) :
+  ∃ z,
+    (∀ (i : ι), 0 < p i → EntanglementOfFormation.coeff X (z i) = F i) ∧
+      ∑ i, p i * ‖(EuclideanSpace.equiv C ℂ).symm (z i)‖ ^ 2 = ↑X.rank / ReflectedEntropy.ReflectedState.frobeniusSq X
+'EntanglementOfFormation.ensemble_preimages' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.EF_lower_bound.{u_2, u_3, u_4} {A : Type u_2} {B : Type u_3} {C : Type u_4} [Fintype A]
+  [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq B] [DecidableEq C] (X : Matrix (A × B) C ℂ) (hx : X ≠ 0) :
+  -Real.log ‖EntanglementOfFormation.K X‖ - 2 * Real.log (↑X.rank / ReflectedEntropy.ReflectedState.frobeniusSq X) ≤
+    EntanglementOfFormation.EF ((ReflectedEntropy.ReflectedState.frobeniusSq X)⁻¹ • (X * X.conjTranspose))
+'EntanglementOfFormation.EF_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.trace_K_boundaryObservable.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  {r : ℕ} (hr : 0 < r) (ends : E → V × V) (d : E → ℕ) (active : V → Bool) (A B : Finset V)
+  (x : (v : V) → ReflectedEntropy.TensorContractions.LocalIndex ends d v → Bool → ℝ) :
+  (EntanglementOfFormation.K
+          (ReflectedEntropy.CutGramPhysicalEffective.boundaryMatrix ends d active
+            (ReflectedEntropy.GraphBoundarySewing.terminalRegion active A B) x) ^
+        r).trace =
+    ReflectedEntropy.TensorContractions.boundaryReplicaObservable ends d active
+      (ReflectedEntropy.GraphBoundarySewing.vertexTwist A B (EntanglementOfFormation.swapPairs r) 1
+        (EntanglementOfFormation.advance r))
+      x
+'EntanglementOfFormation.trace_K_boundaryObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.gaussian_wick.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] (ends : E → V × V)
+  (d : E → ℕ) (A B C : Finset V) (w : E → ℝ) {r : ℕ} [Fintype V] (hr : 0 < r) (χ : ℝ) (hχ : 0 < χ)
+  (hd : ∀ (e : E), ↑(d e) = χ ^ w e) :
+  (∫ (x : (v : V) → ReflectedEntropy.TensorContractions.LocalIndex ends d v → Bool → ℝ),
+        (EntanglementOfFormation.rawK ends d A B C x ^
+              r).trace.re ∂ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+          (ReflectedEntropy.TensorContractions.LocalIndex ends d)) /
+      EntanglementOfFormation.Q d ^ (2 * r) =
+    ∑ σ, χ ^ (-ReflectedEntropy.TensorContractions.graphEnergy ends w ↑σ)
+'EntanglementOfFormation.gaussian_wick' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.gaussian_moment_upper.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype E] (ends : E → V × V)
+  (d : E → ℕ) (A B C : Finset V) (w : E → ℝ) {r : ℕ} [Fintype V] (hr : 2 ≤ r) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (hw : ∀ (e : E), 0 ≤ w e) (χ : ℝ) (hχ : 1 < χ) (hd : ∀ (e : E), ↑(d e) = χ ^ w e) :
+  (∫ (x : (v : V) → ReflectedEntropy.TensorContractions.LocalIndex ends d v → Bool → ℝ),
+        (EntanglementOfFormation.rawK ends d A B C x ^
+              r).trace.re ∂ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+          (ReflectedEntropy.TensorContractions.LocalIndex ends d)) /
+      EntanglementOfFormation.Q d ^ (2 * r) ≤
+    ↑(2 * r).factorial ^ Fintype.card V *
+      χ ^
+        (-↑r * EntanglementOfFormation.equalMinimum ends w A B C -
+          (↑r - 2) * EntanglementOfFormation.abCutMinimum ends w A B C)
+'EntanglementOfFormation.gaussian_moment_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.gaussian_K_tail.{u_1, u_2} {ℓ : ℕ} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (ends : E → V × V) (d : E → ℕ) (A B C : Finset V) (w : E → ℝ) (hℓ : 0 < ℓ) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (hw : ∀ (e : E), 0 ≤ w e) (χ : ℝ) (hχ : 1 < χ) (hd : ∀ (e : E), ↑(d e) = χ ^ w e)
+  (ξ : ℝ) :
+  (ReflectedEntropy.TensorNetworkWick.tensorEnsemble (ReflectedEntropy.TensorContractions.LocalIndex ends d)).real
+      {x |
+        EntanglementOfFormation.Q d ^ 2 *
+            χ ^
+              (-(EntanglementOfFormation.equalMinimum ends w A B C +
+                      EntanglementOfFormation.abCutMinimum ends w A B C) +
+                  2 * EntanglementOfFormation.abCutMinimum ends w A B C / ↑(2 * ℓ) +
+                ξ) <
+          ‖EntanglementOfFormation.rawK ends d A B C x‖} ≤
+    ↑(2 * (2 * ℓ)).factorial ^ Fintype.card V * χ ^ (-↑(2 * ℓ) * ξ)
+'EntanglementOfFormation.gaussian_K_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.boundary_rank.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (a : E → V × V)
+  (d : E → ℕ) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (x : EntanglementOfPurification.Lemma4.Sample a d) (D : ℝ) (hp : 0 < D) (hd : ∀ (e : E), ↑(d e) = D ^ w e) :
+  ↑(ReflectedEntropy.CutGramPhysicalEffective.boundaryMatrix a d
+          (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.GraphBoundarySewing.terminalRegion (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+            A B)
+          x).rank ≤
+    D ^ ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)
+'EntanglementOfFormation.boundary_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.flat_normalization.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (d : E → ℕ) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (x : EntanglementOfPurification.Lemma4.Sample a d) (D : ℝ) (hp : 0 < D) (hd : ∀ (e : E), ↑(d e) = D ^ w e)
+  (hi :
+    ReflectedEntropy.CutGramNormInstances.gramError
+        (ReflectedEntropy.CutGramEffectiveNetwork.halfMap a d (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) x) ≤
+      1 / 2)
+  (ho :
+    ReflectedEntropy.CutGramNormInstances.gramError
+        (ReflectedEntropy.CutGramEffectiveNetwork.halfMap a d (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+          (ReflectedEntropy.CutGramComplement.complement (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U)) x) ≤
+      1 / 2) :
+  EntanglementOfFormation.Q d / 4 ≤
+    ReflectedEntropy.ReflectedState.frobeniusSq
+      (ReflectedEntropy.CutGramPhysicalEffective.boundaryMatrix a d
+        (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C)
+        (ReflectedEntropy.GraphBoundarySewing.terminalRegion (ReflectedEntropy.UnequalReplicaEnsemble.bulkMask A B C) A
+          B)
+        x)
+'EntanglementOfFormation.flat_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.EF_raw_lower.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {C : Type u_3} [Fintype A]
+  [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq B] [DecidableEq C] (X : Matrix (A × B) C ℂ) (D q T γ ξ : ℝ)
+  (r : ℕ) (hD : 1 < D) (hq : 0 < q) (hz : q / 4 ≤ ReflectedEntropy.ReflectedState.frobeniusSq X) (hr : ↑X.rank ≤ D ^ γ)
+  (hk : ‖EntanglementOfFormation.K X‖ ≤ q ^ 2 * D ^ (-(T + γ) + 2 * γ / ↑r + ξ)) :
+  (T - γ - 2 * γ / ↑r - ξ) * Real.log D - 2 * Real.log 4 ≤
+    EntanglementOfFormation.EF (ReflectedEntropy.ReflectedState.marginal X)
+'EntanglementOfFormation.EF_raw_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.EF_geometric.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (η : ℝ) (hη : 0 < η) :
+  ∃ G,
+    (∀ (i : I), MeasurableSet (G i)) ∧
+      Filter.Tendsto
+          (fun i =>
+            (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+                  (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+              (G i))
+          l (nhds 1) ∧
+        ∀ (i : I),
+          ∀ x ∈ G i,
+            let ρ := EntanglementOfPurification.Lemma4.fullAB a (dim i) A B C x;
+            ρ.PosSemidef ∧
+              ρ.trace = 1 ∧
+                (EntanglementOfFormation.equalMinimum a w A B C - EntanglementOfFormation.abCutMinimum a w A B C - η) *
+                      Real.log (D i) ≤
+                    EntanglementOfFormation.EF ρ ∧
+                  EntanglementOfFormation.equalMinimum a w A B C - EntanglementOfFormation.abCutMinimum a w A B C - η ≤
+                    EntanglementOfFormation.EF ρ / Real.log (D i)
+'EntanglementOfFormation.EF_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.SR2_fullAB.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (a : E → V × V)
+  (d : E → ℕ) (A B C : Finset V) (x : EntanglementOfPurification.Lemma4.Sample a d) :
+  EntanglementOfFormation.SR2 (EntanglementOfPurification.Lemma4.fullAB a d A B C x) =
+    ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy a d
+      (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+      (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+        (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+        A B)
+      1 2 (ReflectedEntropy.NetworkPolynomial.flattenTensor x)
+'EntanglementOfFormation.SR2_fullAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.SR2_bounded_error.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (ha : A.Nonempty) (hb : B.Nonempty) (hc : C.Nonempty) :
+  ReflectedEntropy.WedgeTight.BoundedError
+    (fun i =>
+      ReflectedEntropy.GaussianMoments.productGaussian
+        (ReflectedEntropy.NetworkPolynomial.ScalarIndex (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))))
+    l D
+    (fun i =>
+      ReflectedEntropy.NetworkHaarEntropy.gaussianEntropy a (dim i)
+        (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+        (ReflectedEntropy.GraphBoundarySewing.terminalRegion
+          (ReflectedEntropy.NetworkReplicaDualEnsemble.bulk
+            (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C))
+          A B)
+        1 2)
+    (2 * (EntanglementOfFormation.equalMinimum a w A B C - EntanglementOfFormation.abCutMinimum a w A B C))
+'EntanglementOfFormation.SR2_bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntanglementOfFormation.EF_ge_half_SR2.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+  (a : E → V × V) (w : E → ℝ) (A B C U : Finset V)
+  (hu :
+    ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+      (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C)
+      (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U))
+  (g : ℝ) (hw : ∀ (e : E), 0 < w e) (hg : 0 < g)
+  (gap :
+    ∀ (T : V → Bool),
+      ReflectedEntropy.FiniteCutGap.BooleanBoundaryFeasible
+          (ReflectedEntropy.NetworkComponentGeometry.outerBoundary A B C) T →
+        T ≠ ReflectedEntropy.UnequalReplicaEnsemble.centerMask U →
+          ReflectedEntropy.Triway.cutCost a w (ReflectedEntropy.UnequalReplicaEnsemble.centerMask U) + g ≤
+            ReflectedEntropy.Triway.cutCost a w T)
+  {I : Type u_3} (l : Filter I) (dim : I → E → ℕ) (D : I → ℝ) (hD : ∀ (i : I), 1 < D i)
+  (ht : Filter.Tendsto D l Filter.atTop) (hd : ∀ (i : I) (e : E), ↑(dim i e) = D i ^ w e) (hab : Disjoint A B)
+  (habc : Disjoint (A ∪ B) C) (ha : A.Nonempty) (hb : B.Nonempty) (hc : C.Nonempty) (η : ℝ) (hη : 0 < η) :
+  ∃ G,
+    (∀ (i : I), MeasurableSet (G i)) ∧
+      Filter.Tendsto
+          (fun i =>
+            (ReflectedEntropy.TensorNetworkWick.tensorEnsemble
+                  (ReflectedEntropy.TensorContractions.LocalIndex a (dim i))).real
+              (G i))
+          l (nhds 1) ∧
+        ∀ (i : I),
+          ∀ x ∈ G i,
+            let ρ := EntanglementOfPurification.Lemma4.fullAB a (dim i) A B C x;
+            ρ.PosSemidef ∧
+              ρ.trace = 1 ∧
+                EntanglementOfFormation.SR2 ρ / 2 - η * Real.log (D i) ≤ EntanglementOfFormation.EF ρ ∧
+                  EntanglementOfFormation.SR2 ρ / 2 / Real.log (D i) - η ≤ EntanglementOfFormation.EF ρ / Real.log (D i)
+'EntanglementOfFormation.EF_ge_half_SR2' depends on axioms: [propext, Classical.choice, Quot.sound]

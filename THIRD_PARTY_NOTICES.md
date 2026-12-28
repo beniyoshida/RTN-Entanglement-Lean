@@ -37,3 +37,7 @@ The older build records and logs document the upstream release. Its standalone a
 ## EP additions
 
 The [licensing schedule](LICENSE) distinguishes independent EP contributions from inherited material. The standard texts come from [Apache](https://www.apache.org/licenses/LICENSE-2.0.txt) and [Creative Commons](https://creativecommons.org/licenses/by/4.0/legalcode.txt). The EP modules use the reflected entropy library, including [replica sewing](formalization/NetworkReplicaSewing.lean). [EPFinalAudit.lean](EPFinalAudit.lean) follows the traversal approach in the upstream [AxiomAudit.lean](formalization/AxiomAudit.lean). The original QICLean references to the main branch are preserved as supplied.
+
+## EF additions in the combined release
+
+The [14 EF modules](EFSourceChecksums.txt), [audit](EFFinalAudit.lean), exported statements and macOS record come from the review archive with SHA-256 `8046663e685a1c40b507e5efae037f57f50de373fa59a3175efc88541de136fd`. The EF audit adapts the EP audit. The EF argument uses the EP matrix, state and normalization results and the upstream Wick and reflected entropy theorems. The [original EF verifier](records/verify_ef.sh) is retained for provenance. The root version accepts an isolated EP output directory. See [CHECKS.md](CHECKS.md) for the combined procedure. The schedule in [LICENSE](LICENSE) extends the prior treatment of original contributions to the EF additions, subject to author approval before publication.

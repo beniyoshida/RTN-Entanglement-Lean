@@ -1,9 +1,9 @@
-EP-EW-Lean 1.0.0
+RTN-Entanglement-Lean 1.1.0
 Licensing terms
 
 Independently authored portions of the new Lean modules listed in
-EPSourceChecksums.txt and EPFinalAudit.lean are licensed under Apache
-License 2.0. The same license covers original code in verify_ep.sh.
+EPSourceChecksums.txt and EFSourceChecksums.txt and both final audits are licensed under Apache
+License 2.0. The same license covers original code in verify_ep.sh, verify_ef.sh, records/verify_ef.sh and verify_all.sh.
 See LICENSES/Apache-2.0.txt and https://www.apache.org/licenses/LICENSE-2.0
 
 Original explanatory documentation by Beni Yoshida is licensed under
